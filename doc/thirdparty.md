@@ -82,7 +82,15 @@ systems without changing the code (TASK-0016).
 `asc-0001-fix-undefined-behavior-found-by-sanitizers.patch`, the full screen of
 `pgapplication.cpp` (TASK-0027) together with switching full screen at runtime in
 `pgapplication.cpp`, `pgapplication.h` and `paradialog.h` (TASK-0028) in
-`asc-0002-macos-full-screen-with-menu-bar-and-switching.patch`. Delivering them is TASK-0022.
+`asc-0002-macos-full-screen-with-menu-bar-and-switching.patch`, and the alignment fix in
+`source/loadbi3.cpp` (TASK-0012) in `asc-0003-arm64-alignment-of-tlibfiles.patch`. They were
+delivered as pull requests (TASK-0022, state as of 2026-12-01):
+
+| Patch | Pull request | State |
+|-------|--------------|-------|
+| `asc-0001-fix-undefined-behavior-found-by-sanitizers.patch` | <https://github.com/ValHaris/asc-hq/pull/8> | open |
+| `asc-0002-macos-full-screen-with-menu-bar-and-switching.patch` | <https://github.com/ValHaris/asc-hq/pull/9> | open |
+| `asc-0003-arm64-alignment-of-tlibfiles.patch` | <https://github.com/ValHaris/asc-hq/pull/10> | open |
 
 ASC's main program (`source/sg.cpp`) is used unchanged: `core/CMakeLists.txt` compiles it with
 the definition `main=asc_game_main`, so the facade can call it (TASK-0013). The music files

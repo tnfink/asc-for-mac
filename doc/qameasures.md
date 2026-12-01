@@ -55,7 +55,8 @@ TASK-0009, which records the resulting QA measures in this document.
   user decided that it must be active immediately. The first run (TASK-0016) found no memory
   errors and three cases of undefined behavior in the ASC core; the user decided to fix two of
   them in `thirdparty/asc/`, to compile the core with `-fwrapv` for the third (signed overflow
-  the AI relies on), and to offer the fixes to ASC as a pull request (TASK-0022). See
+  the AI relies on), and to offer the fixes to ASC as a pull request (TASK-0022:
+  <https://github.com/ValHaris/asc-hq/pull/8>). See
   `doc/thirdparty.md`.
 - **S3** — *proposed by the AI, accepted by the user:* the user named a crash after a long game
   as a bad user experience (Reliability); only a long automated game tests this, including
