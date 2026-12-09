@@ -22,7 +22,8 @@
 #      downloads and builds the libraries listed in vcpkg.json as static libraries for
 #      arm64 and macOS 27 (triplet arm64-osx-asc in cmake/triplets/).
 #   3. Builds the ASC core library, ASC's tool asc_mount, the data archives and
-#      unittester into build/core.
+#      unittester into build/core, with as many parallel jobs as the Mac has CPU cores
+#      (or CMAKE_BUILD_PARALLEL_LEVEL, if set).
 #   4. Creates the licence information for the app (scripts/create-licenses.sh) in
 #      build/core/licenses/.
 #
@@ -98,7 +99,10 @@ cd "$REPO_DIR"
 export VCPKG_ROOT="$VCPKG_DIR"
 export VCPKG_DISABLE_METRICS=1
 cmake --preset "$PRESET"
-cmake --build --preset "$PRESET" --parallel
+# Without a number, "--parallel" lets make start an unlimited number of jobs, which exhausts
+# the memory of smaller Macs such as the CI runners (TASK-0021).
+JOBS="${CMAKE_BUILD_PARALLEL_LEVEL:-$(sysctl -n hw.ncpu)}"
+cmake --build --preset "$PRESET" --parallel "$JOBS"
 # The licence information shown in the app (copied into the app bundle by the Xcode build).
 "$REPO_DIR/scripts/create-licenses.sh" --installed "$BUILD_DIR/vcpkg_installed" \
     --output "$BUILD_DIR/licenses/Licenses.json"

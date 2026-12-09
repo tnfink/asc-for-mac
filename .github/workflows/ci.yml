@@ -34,6 +34,8 @@ jobs:
           sw_vers
           uname -m
           xcodebuild -version
+          echo "CPU cores: $(sysctl -n hw.ncpu), memory: $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
+          df -h "$GITHUB_WORKSPACE"
 
       - name: Install clang-tidy (Homebrew's llvm package, needed by scripts/check.sh)
         run: |
