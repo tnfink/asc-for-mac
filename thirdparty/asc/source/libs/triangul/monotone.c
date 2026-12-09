@@ -283,7 +283,9 @@ int trnum;
 int from;
 int dir;
 {
-    trap_t *t = &tr[trnum];
+    /* asc-for-mac: t is set after the check of trnum; &tr[trnum] with trnum = -1 is undefined
+       behavior (found by UndefinedBehaviorSanitizer). */
+    trap_t *t;
     int  mnew; /* howsplit, */
     int v0, v1; /* , v0next, v1next; */
     int retval;
@@ -291,6 +293,8 @@ int dir;
     if ((trnum <= 0) || visited[trnum])
         return 0;
 
+    t = &tr[trnum];
+    /* asc-for-mac: end of change */
     visited[trnum] = TRUE;
 
     /* We have much more information available here. */

@@ -251,3 +251,9 @@ add_custom_command(
 )
 add_custom_target(game_data ALL
   DEPENDS ${GAME_DATA_DIR}/main.ascdat ${GAME_DATA_DIR}/asc2_dlg.zip ${GAME_DATA_DIR}/pbp.ascdat)
+# asc_mount always uses the same temporary files (/tmp/temp.rle and /tmp/temp.mzl, see
+# getTempFileName in source/tools/mount.cpp), so two asc_mount runs must not run in parallel:
+# in a parallel build they overwrote each other's files and asc_mount crashed (TASK-0021).
+# game_data (pbp.ascdat) is therefore built after unittest_data (main.ascdat); this also keeps
+# make from creating main.ascdat a second time for game_data.
+add_dependencies(game_data unittest_data)
