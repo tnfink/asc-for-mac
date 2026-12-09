@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0021 |
 | **Short description** | Set up continuous integration |
-| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | done <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | none |
 | **Dependencies**  | TASK-0007, TASK-0016, TASK-0018, TASK-0020 |
 
@@ -74,13 +74,13 @@ status checks or branch protection on GitHub; CI for pull requests from forks be
 
 ## Acceptance criteria
 
-- [ ] `.github/workflows/ci.yml` exists, is triggered `on: push`, and runs on the GitHub-hosted runner `xcode-27`; the log of a run shows macOS 27, arm64 and Xcode 27.
-- [ ] The workflow runs `scripts/build.sh`, `scripts/test-app.sh`, `scripts/check.sh`, `scripts/test.sh`, `scripts/test-sanitizers.sh` and `scripts/test-coverage.sh`, and neither `scripts/test-ui.sh` (S6), `scripts/test-long-game.sh` (S3) nor any release step.
-- [ ] On CI, the performance smoke test runs but does not check its time limits (visible in the test log); locally, `scripts/test-app.sh` still checks them.
-- [ ] On CI, `scripts/test-coverage.sh` succeeds against the committed `scripts/coverage-baseline.txt`, and the coverage it prints per file and in total is identical to a local run of the same commit; the baseline file and the script's comparison (no tolerance) are unchanged by this task, unless the user decided otherwise.
-- [ ] A workflow run on the pushed state of this task succeeds (`gh run list --workflow ci.yml` shows `success`).
-- [ ] vcpkg's binary cache is reused between runs: the log of a second run shows a cache hit and vcpkg restoring the libraries instead of building them.
-- [ ] `doc/buildAndTest.md` describes the CI, and `doc/qameasures.md` marks the measure CI as implemented, notes that S5's time limits are not checked on CI, and that S7 is also checked on CI with the same baseline.
+- [x] `.github/workflows/ci.yml` exists, is triggered `on: push`, and runs on the GitHub-hosted runner `xcode-27`; the log of a run shows macOS 27, arm64 and Xcode 27.
+- [x] The workflow runs `scripts/build.sh`, `scripts/test-app.sh`, `scripts/check.sh`, `scripts/test.sh`, `scripts/test-sanitizers.sh` and `scripts/test-coverage.sh`, and neither `scripts/test-ui.sh` (S6), `scripts/test-long-game.sh` (S3) nor any release step.
+- [x] On CI, the performance smoke test runs but does not check its time limits (visible in the test log); locally, `scripts/test-app.sh` still checks them.
+- [x] On CI, `scripts/test-coverage.sh` succeeds against the committed `scripts/coverage-baseline.txt`, and the coverage it prints per file and in total is identical to a local run of the same commit; the baseline file and the script's comparison (no tolerance) are unchanged by this task, unless the user decided otherwise.
+- [x] A workflow run on the pushed state of this task succeeds (`gh run list --workflow ci.yml` shows `success`).
+- [x] vcpkg's binary cache is reused between runs: the log of a second run shows a cache hit and vcpkg restoring the libraries instead of building them.
+- [x] `doc/buildAndTest.md` describes the CI, and `doc/qameasures.md` marks the measure CI as implemented, notes that S5's time limits are not checked on CI, and that S7 is also checked on CI with the same baseline.
 
 ## History
 
@@ -95,3 +95,4 @@ status checks or branch protection on GitHub; CI for pull requests from forks be
 |--------------------------|--------|---------------|
 | 2026-11-19T17:12+0100 | open   | Task created  |
 | 2026-12-09T13:29+0100 | in-work | Implementation started |
+| 2026-12-09T15:51+0100 | done | All acceptance criteria and the Definition of Done are fulfilled; CI runs 48319500591 and 48324874097 succeeded |

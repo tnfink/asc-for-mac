@@ -57,7 +57,8 @@ TASK-0009, which records the resulting QA measures in this document.
   them in `thirdparty/asc/`, to compile the core with `-fwrapv` for the third (signed overflow
   the AI relies on), and to offer the fixes to ASC as a pull request (TASK-0022:
   <https://github.com/ValHaris/asc-hq/pull/8>). See
-  `doc/thirdparty.md`.
+  `doc/thirdparty.md`. With Xcode 27.2 (TASK-0021), the sanitizer run found a further case in
+  `source/libs/triangul/monotone.c`; the user decided to fix it in `thirdparty/asc/` as well.
 - **S3** — *proposed by the AI, accepted by the user:* the user named a crash after a long game
   as a bad user experience (Reliability); only a long automated game tests this, including
   saving and loading in between. The user decided that it runs at least for every release and,
