@@ -49,6 +49,12 @@ jobs:
           restore-keys: |
             vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'cmake/triplets/**') }}-
 
+      # The ASC core is built in a step of its own first, so that its output (vcpkg, CMake,
+      # make) is shown completely in the log; inside the Xcode build, a failure of the external
+      # build target AscCore is only reported as "Internal inconsistency error".
+      - name: Build the ASC core (CMake, vcpkg)
+        run: scripts/build-core.sh
+
       - name: Build
         run: scripts/build.sh
 
