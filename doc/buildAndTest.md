@@ -465,6 +465,12 @@ vcpkg's binary cache and only rebuild what changed.
      `files_pbp.txt`). `unittest-data` does not contain `pbp.ascdat`, so `unittester` sees only
      the data it was written for.
 
+   The build runs as many parallel jobs as the Mac has CPU cores (or `CMAKE_BUILD_PARALLEL_LEVEL`,
+   if set); an unlimited number exhausted the memory of the CI runners (TASK-0021). `asc_mount`
+   always uses the temporary files `/tmp/temp.rle` and `/tmp/temp.mzl`, so `pbp.ascdat` is
+   created only after `main.ascdat` (`add_dependencies(game_data unittest_data)`); two
+   `asc_mount` runs at the same time crash.
+
    The ASC core is compiled with `-fwrapv`: signed integer overflow wraps around, as ASC's
    code expects (e.g. in `source/ai/service.cpp`), so that the optimizer cannot change the
    AI's behavior compared to ASC on other systems (decided in TASK-0016).
@@ -495,7 +501,7 @@ vtool -show-build build/core/unittester      # platform MACOS, minos 27.0
 
 The CI (QA measure CI, TASK-0021) is the GitHub Actions workflow `.github/workflows/ci.yml`. It
 runs for every push to any branch of <https://github.com/tnfink/asc-for-mac> on GitHub's hosted
-runner `xcode-27` (macOS 27 on Apple Silicon), with Xcode 27.2 selected through
+runner `xcode-27` (macOS 27 on Apple Silicon, 3 CPU cores, 7 GB memory), with Xcode 27.2 selected through
 `DEVELOPER_DIR` (the same Xcode as on the developers' Macs, so that the coverage is identical
 to a local run). It only calls the scripts, in this order:
 
