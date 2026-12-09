@@ -1,17 +1,26 @@
-# asc-for-mac
+# ASC for Mac
 
-**ASC for Mac** is a macOS port of **Advanced Strategic Command (ASC)**, the existing
-open-source turn-based strategy game (website: <https://www.asc-hq.org>).
+**Advanced Strategic Command (ASC)**, the free turn-based strategy game, now runs natively on
+your Mac.
 
-## Why this port
+![ASC for Mac in full screen: the start map with units of two players, the game menu, the overview map and the unit information](doc/images/start-map.jpg)
 
-ASC is a free, turn-based strategy game in the tradition of the classic *Battle Isle* series,
-with units on land, at sea and in the air. It can be played against the computer in several
-campaigns, or by several players one after the other (hot seat or play by e-mail). It runs on
-Windows and Linux, but there has been no version for the Mac. ASC for Mac brings the original
-game to current Macs as a native app, with the Mac's menu bar, full screen and a signed and
-notarized download, without changing the game itself. It is distributed outside Apple's App
-Store, under the same open-source licence as ASC (GPL).
+## The game
+
+Command an army on land, at sea and in the air. ASC is a turn-based strategy game in the
+tradition of the classic *Battle Isle* series: you move your units across a hex map, attack
+with tanks, artillery, ships and aircraft, capture buildings, build new units in your
+factories, research new technologies and manage your resources, one turn at a time.
+
+![Close-up of the hex map: blue units facing a red unit at a lake](doc/images/battle.png)
+
+- **Campaigns and single maps** against the computer, including a tutorial that teaches the
+  basics.
+- **Several players** on one Mac (hot seat) or by e-mail (play by e-mail).
+- **The original game**, unchanged: ASC for Mac uses the same game code, maps and campaigns as
+  ASC on Windows and Linux (website: <https://www.asc-hq.org>).
+- **A real Mac app**: the Mac menu bar, full screen or a window (switch with *Ctrl+Cmd+F*), a
+  signed and notarized download from Apple, free and open source under the GPL.
 
 ## Install and start
 
@@ -36,34 +45,19 @@ The game then starts in full screen with ASC's start map and menu bar (*Ctrl+Cmd
 *View › Enter Full Screen* switches between full screen and a window). Save games and settings are stored in
 `~/Library/Application Support/asc-for-mac/`.
 
+## Why this port
+
+ASC has been developed for Windows and Linux for many years, but there was no version for the
+Mac. ASC for Mac brings the original game to current Macs as a native app, without changing the
+game itself. It is distributed outside Apple's App Store, under the same open-source licence as
+ASC (GPL).
+
 ## Built with Claude
 
 ASC for Mac was built with the AI coding assistant **Claude** (Claude Code), using the project
 template [ai-assisted-project-template](https://github.com/tnfink/ai-assisted-project-template).
 The template's process (tasks in `aitasks/`, documentation in `doc/`, quality checks and tests)
 is described in *Development* below.
-
-## Domain
-
-The project builds the game Advanced Strategic Command, abbreviated ASC, for macOS. It ports the
-existing open-source ASC to the Mac; it does not create a new game.
-
-## Problems solved
-
-There is currently no macOS version of ASC available.
-
-## Features
-
-**First step: port**
-
-- The existing open-source ASC runs as a macOS application.
-- The app uses current macOS technologies.
-- The app is available as a download from a website. It is not distributed through Apple's
-  App Store, to avoid conflicts between ASC's open-source license and Apple's App Store terms.
-
-**Second step: improvement**
-
-- After the port, the app can be improved or modernized. The details are not defined yet.
 
 ## License
 

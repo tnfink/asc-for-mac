@@ -10,8 +10,7 @@ version of ASC; the port uses current macOS technologies and is to be distribute
 download from a website (not through Apple's App Store, because of license conflicts).
 It was created from a template for software development projects that rely heavily on an
 AI coding assistant.
-The domain, the problems solved and the features of the application are described in
-`README.md`.
+The game and how to install and start it are described in `README.md`.
 
 **Tech stack** (see `doc/architecture.md`): a Swift 6.4 app (AppKit, SwiftUI) for macOS 27 on
 Apple Silicon, calling the original ASC C++ core (`thirdparty/asc/`, C++11, SDL2, ParaGUI)

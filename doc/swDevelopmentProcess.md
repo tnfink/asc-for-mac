@@ -95,7 +95,7 @@ information quickly and to reuse it selectively.
 - `doc/aiTaskDefinitionOfReady.md` / `doc/aiTaskDefinitionOfDone.md`: the criteria a task must
   meet before work starts and before it is done
 
-The domain, problems and features of the application are described in the central `README.md`.
+The game and how to install and start it are described in the central `README.md`.
 
 ### AICA documentation
 
