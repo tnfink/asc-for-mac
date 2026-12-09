@@ -35,10 +35,10 @@ How to run the existing measures is described in `doc/buildAndTest.md`.
 | S1 | **Compatibility test with real files:** a set of maps and save games created with ASC on Linux (and Windows, if available) is loaded automatically; save games are also saved again and compared. | Compatibility (4) | With the automated tests | TASK-0015 |
 | S2 | **Sanitizer run:** `unittester` and the Swift tests also run with AddressSanitizer and UndefinedBehaviorSanitizer (`scripts/test-sanitizers.sh`, implemented). | Reliability (4) | Active immediately, with the automated tests | TASK-0016 |
 | S3 | **Long-game test:** an automated game AI against AI over many turns on standard maps, without a window; it must not crash, and saving and loading in between must work (`scripts/test-long-game.sh`, implemented; maps and settings below). | Reliability (4), Compatibility (4) | For every release (not at the end of each task: it takes about 2¼ minutes, user decision) | TASK-0017 |
-| S5 | **Performance smoke test:** time limits for loading a map and for an AI turn (`PerformanceTests` in `scripts/test-app.sh`, implemented; maps and limits below). | Performance efficiency (3) | With the automated tests, for regression testing | TASK-0018 |
+| S5 | **Performance smoke test:** time limits for loading a map and for an AI turn (`PerformanceTests` in `scripts/test-app.sh`, implemented; maps and limits below; on CI the time limits are not checked). | Performance efficiency (3) | With the automated tests, for regression testing | TASK-0018 |
 | S6 | **UI test** (XCTest UI testing): starts the app and checks the menu bar (including the View menu), About, Licenses, the agreement of the first start (Show Licence, Decline, closing, Accept) and Quit (`scripts/test-ui.sh`, implemented; the app is started without the game). | Interaction capability (3) | With its own command, since it takes over mouse and keyboard (user decision in TASK-0019) | TASK-0019 |
-| S7 | **Code coverage** of the Swift app and the facade, measured with Xcode's coverage data, so that regressions in coverage are detected (`scripts/test-coverage.sh`, implemented; baseline in `scripts/coverage-baseline.txt`, at first 61.34 %, 73 of 119 lines). | Maintainability (2), Functional suitability (3) | Active immediately, with the automated tests | TASK-0020 |
-| CI | **Continuous integration:** build, automated tests and static checks run automatically for every push (instead of S4). | All objectives (ensures that the measures actually run) | For every push | TASK-0021 |
+| S7 | **Code coverage** of the Swift app and the facade, measured with Xcode's coverage data, so that regressions in coverage are detected (`scripts/test-coverage.sh`, implemented; baseline in `scripts/coverage-baseline.txt`, at first 61.34 %, 73 of 119 lines; also checked on CI with the same baseline). | Maintainability (2), Functional suitability (3) | Active immediately, with the automated tests | TASK-0020 |
+| CI | **Continuous integration:** build, automated tests and static checks run automatically for every push (instead of S4) (GitHub Actions, `.github/workflows/ci.yml`, implemented; see `doc/buildAndTest.md`, *Continuous integration*). | All objectives (ensures that the measures actually run) | For every push | TASK-0021 |
 
 **Security of network play (S8)** is decided together with the handling of network games in
 TASK-0009, which records the resulting QA measures in this document.
@@ -74,7 +74,11 @@ TASK-0009, which records the resulting QA measures in this document.
   normal build, to compare the total and each file's line coverage with the baseline without
   tolerance, and to update the baseline with an option of the command.
 - **CI** (user): an automatic run for every push is done by a CI later, instead of a local git
-  hook (S4).
+  hook (S4). In the review of TASK-0021 the user decided: GitHub Actions on the hosted runner
+  `xcode-27`; on every push the build, the automated tests, the static check, the script
+  tests, the sanitizer run (S2) and the coverage run (S7), not the UI test (S6), the long-game
+  test (S3) or the release steps; the performance smoke test (S5) runs without checking its
+  time limits, so that the coverage check works on CI with the same baseline.
 
 ### Performance smoke test (S5): maps and time limits
 
@@ -94,8 +98,8 @@ game, each tactics search of the AI is limited to 10 s, `config.maxTactTime`).
   `scripts/test-app.sh`), 5 runs; the times varied by less than 5 % (ASC's AI is
   deterministic). The slowest single AI turn was 2.03 s (asc014).
 - **Limits:** about three times the measured values (user decision), so the test catches clear
-  regressions and stays stable on a slower or busy Mac. Other machines or CI (TASK-0021) may
-  need other limits.
+  regressions and stays stable on a slower or busy Mac. Other machines may need other limits;
+  on CI (TASK-0021) the limits are not checked (user decision), only the times are printed.
 - **Selection of the maps** (user decision): small, medium and large, from a survey of 16 maps
   shipped with ASC; all maps loaded in under 0.02 s, and the AI turns took up to about 2 s.
 

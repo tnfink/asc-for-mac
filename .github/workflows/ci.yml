@@ -1,0 +1,80 @@
+# ci.yml - Continuous integration of asc-for-mac (QA measure CI, TASK-0021).
+#
+# Runs for every push on GitHub's hosted runner "xcode-27" (macOS 27, Apple Silicon): the build,
+# the automated tests, the static check, the tests of the scripts, the sanitizer run (S2) and the
+# coverage run (S7). The workflow only calls the scripts in scripts/, so every step can be run
+# locally in the same way. Not run here: the UI test (S6), the long-game test (S3) and the
+# release steps. The performance smoke test (S5) runs without checking its time limits. See
+# doc/buildAndTest.md, section "Continuous integration".
+
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: xcode-27
+    timeout-minutes: 240
+    env:
+      # The same Xcode as on the developers' Macs, so that the coverage measured here is
+      # identical to a local run (scripts/coverage-baseline.txt).
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      # Passed by xcodebuild to the tests as ASC_SKIP_PERFORMANCE_LIMITS: the performance smoke
+      # test (app/ASCforMacTests/PerformanceTests.swift) does not check its time limits on CI.
+      TEST_RUNNER_ASC_SKIP_PERFORMANCE_LIMITS: "1"
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Show the environment
+        run: |
+          sw_vers
+          uname -m
+          xcodebuild -version
+
+      - name: Install clang-tidy (Homebrew's llvm package, needed by scripts/check.sh)
+        run: |
+          brew install llvm
+          "$(brew --prefix llvm)/bin/clang-tidy" --version
+
+      - name: Restore vcpkg's binary cache
+        id: vcpkg-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/vcpkg/archives
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'cmake/triplets/**') }}-${{ github.run_id }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'cmake/triplets/**') }}-
+
+      - name: Build
+        run: scripts/build.sh
+
+      - name: Automated tests
+        run: scripts/test-app.sh
+
+      - name: Static check
+        if: ${{ !cancelled() }}
+        run: scripts/check.sh
+
+      - name: Tests of the scripts
+        if: ${{ !cancelled() }}
+        run: scripts/test.sh
+
+      - name: Sanitizer run (S2)
+        if: ${{ !cancelled() }}
+        run: scripts/test-sanitizers.sh
+
+      - name: Coverage run (S7)
+        if: ${{ !cancelled() }}
+        run: scripts/test-coverage.sh
+
+      # Saved also after a failed step, so the libraries built so far are not built again.
+      - name: Save vcpkg's binary cache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/vcpkg/archives
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}

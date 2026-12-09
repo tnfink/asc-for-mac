@@ -27,6 +27,7 @@ and the libraries from vcpkg; then Xcode builds the Swift app.
 | Start the app (the game) | `scripts/run.sh` (`--build` builds it first) |
 | Start the app without the game | `build/xcode/Build/Products/Debug/ASCforMac.app/Contents/MacOS/ASCforMac --no-game` |
 | Run the tests of the scripts in `scripts/` | `scripts/test.sh` |
+| See the results of the continuous integration | `gh run list --workflow ci.yml` (see *Continuous integration*) |
 | Render the app icon as `.icns` (used for the `.dmg` volume icon) | `scripts/create-icns.sh app/ASCforMac/AppIcon.icon OUTPUT.icns` |
 
 In Xcode, open `ASCforMac.xcodeproj` and use the scheme `ASCforMac`: Cmd+B builds, Cmd+U
@@ -268,7 +269,10 @@ needed libraries from vcpkg into `build/core/libasc_all.a`, which the Xcode proj
   `asc014.map` and lets ASC's AI play one round on each; it fails if a load time or the average
   AI turn exceeds its limit (see `doc/qameasures.md`) and prints the measured times
   ("Performance smoke test: …" in the output). It takes about 10 s. The same suite has quick
-  tests of saving and loading a game through the facade (TASK-0017).
+  tests of saving and loading a game through the facade (TASK-0017). With the environment
+  variable `TEST_RUNNER_ASC_SKIP_PERFORMANCE_LIMITS=1` (set by the CI, see *Continuous
+  integration*), the test still loads the maps and runs the AI turns but does not check the
+  time limits ("time limits not checked on CI" in the output).
 - `LongGameTests`: the long-game test, skipped here; see *Long-game test* below.
 - `UnittesterTests`: runs ASC's `unittester` like `scripts/test-core.sh` (see below) and fails
   if it reports an error. It runs the `unittester` in `build/core`, or in the directory given by
@@ -486,6 +490,41 @@ lipo -archs build/core/core/libasc_core.a   # arm64
 lipo -archs build/core/unittester            # arm64
 vtool -show-build build/core/unittester      # platform MACOS, minos 27.0
 ```
+
+## Continuous integration
+
+The CI (QA measure CI, TASK-0021) is the GitHub Actions workflow `.github/workflows/ci.yml`. It
+runs for every push to any branch of <https://github.com/tnfink/asc-for-mac> on GitHub's hosted
+runner `xcode-27` (macOS 27 on Apple Silicon), with Xcode 27.2 selected through
+`DEVELOPER_DIR` (the same Xcode as on the developers' Macs, so that the coverage is identical
+to a local run). It only calls the scripts, in this order:
+
+1. shows `sw_vers`, `uname -m` and `xcodebuild -version`,
+2. installs Homebrew's `llvm` package for clang-tidy,
+3. restores vcpkg's binary cache (see below),
+4. `scripts/build.sh`, `scripts/test-app.sh`, `scripts/check.sh`, `scripts/test.sh`,
+   `scripts/test-sanitizers.sh` and `scripts/test-coverage.sh` (against the committed
+   `scripts/coverage-baseline.txt`). After a failed step, the later checks still run (only
+   the automated tests need the build to have succeeded), so one run shows all findings,
+5. saves vcpkg's binary cache.
+
+The job sets `TEST_RUNNER_ASC_SKIP_PERFORMANCE_LIMITS=1`: the time limits of the performance
+smoke test were measured on an M2 Max and do not fit the runners, so they are not checked on CI;
+the test still runs, so the coverage is the same as locally (see *Tests*). Not run on CI: the
+UI test (`scripts/test-ui.sh`, takes over mouse and keyboard), the long-game test
+(`scripts/test-long-game.sh`, for every release) and the release steps (`.dmg`, signing,
+notarization, source archive).
+
+**vcpkg's binary cache:** vcpkg keeps the libraries it built in `~/.cache/vcpkg/archives` (see
+`doc/developerInfrastructure.md`). The workflow restores this directory with `actions/cache`
+before the build and saves it afterwards, also after a failed step; the key consists of the
+hash of `vcpkg.json` and `cmake/triplets/` and the run ID, and a run restores the newest cache
+with the same hash. vcpkg then restores the libraries from the cache ("Restored … package(s)
+from …" in the log) instead of building them. The first run, and a run after changing
+`vcpkg.json` or the triplet, builds the libraries.
+
+**Results:** on GitHub under *Actions*, or with `gh run list --workflow ci.yml` and
+`gh run view <run ID> --log-failed`. GitHub notifies the author of a push about a failed run.
 
 ## Script tests
 

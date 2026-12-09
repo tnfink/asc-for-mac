@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0021 |
 | **Short description** | Set up continuous integration |
-| **Status**        | open <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | none |
 | **Dependencies**  | TASK-0007, TASK-0016, TASK-0018, TASK-0020 |
 
@@ -94,3 +94,4 @@ status checks or branch protection on GitHub; CI for pull requests from forks be
 | Timestamp                | Status | Comment       |
 |--------------------------|--------|---------------|
 | 2026-11-19T17:12+0100 | open   | Task created  |
+| 2026-12-09T13:29+0100 | in-work | Implementation started |

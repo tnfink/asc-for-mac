@@ -3,6 +3,9 @@
 // The maps and limits were agreed with the user (see doc/qameasures.md, S5). The suite also
 // holds the quick tests of saving and loading a game (TASK-0017), because the ASC core is
 // global state and its tests must not run in parallel.
+// On CI (TASK-0021), the time limits are not checked, because they were measured on an M2 Max
+// and do not fit the CI runners; the maps are still loaded and the AI turns still run, so the
+// code coverage is the same as locally.
 
 import AscFacade
 import CxxStdlib
@@ -27,6 +30,16 @@ enum PreparedCore {
         )
         return String(ascfacade.prepareCoreWithoutWindow(paths))
     }()
+}
+
+/// Whether the time limits are checked. The CI workflow (.github/workflows/ci.yml) sets
+/// `TEST_RUNNER_ASC_SKIP_PERFORMANCE_LIMITS=1`, which xcodebuild passes to the tests without
+/// the prefix.
+enum PerformanceLimits {
+    static let skipVariable = "ASC_SKIP_PERFORMANCE_LIMITS"
+    static var areChecked: Bool {
+        ProcessInfo.processInfo.environment[skipVariable] != "1"
+    }
 }
 
 /// A standard map of the performance smoke test with its time limits (Debug build).
@@ -77,6 +90,10 @@ struct PerformanceTests {
             "\(map.fileName) (\(info.width)x\(info.height), \(info.playerCount) players): "
             + "load \(loadTime) (limit \(map.loadLimit)), average AI turn \(averageTurnTime) "
             + "(limit \(map.averageAITurnLimit))"
+        guard PerformanceLimits.areChecked else {
+            print("Performance smoke test (time limits not checked on CI): \(report)")
+            return
+        }
         print("Performance smoke test: \(report)")
         #expect(loadTime <= map.loadLimit, "\(report)")
         #expect(averageTurnTime <= map.averageAITurnLimit, "\(report)")
