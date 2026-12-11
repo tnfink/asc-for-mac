@@ -53,4 +53,17 @@ enum Game {
     static func requestQuit() {
         ascfacade.requestQuit()
     }
+
+    /// Whether ASC's user action `action` (e.g. "ua_savegame") can be used now; false while the
+    /// game does not run (see ascfacade::isUserActionAvailable).
+    static func isActionAvailable(_ action: String) -> Bool {
+        isRunning && ascfacade.isUserActionAvailable(std.string(action))
+    }
+
+    /// Lets ASC execute the user action `action` in its main event loop (see
+    /// ascfacade::requestUserAction).
+    static func requestAction(_ action: String) {
+        guard isRunning else { return }
+        _ = ascfacade.requestUserAction(std.string(action))
+    }
 }

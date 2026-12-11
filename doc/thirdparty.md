@@ -71,6 +71,8 @@ Each change is marked in the code with `asc-for-mac:` and listed here
 | `source/libs/paragui/src/core/pgapplication.cpp` | On macOS (`#ifdef __APPLE__`), `PG_Application::InitScreen` creates a resizable window of the size of the screen and puts it into macOS full screen (`toggleFullScreen:`) instead of creating an `SDL_WINDOW_FULLSCREEN_DESKTOP` window. | SDL 2 hides the menu bar of `SDL_WINDOW_FULLSCREEN_DESKTOP` windows completely, so About, Licenses… and Quit could not be reached in full screen. In macOS full screen, the menu bar appears at the top edge of the screen; ASC's scaling is unchanged (see `doc/buildAndTest.md`, *Running the game*). | TASK-0027 |
 | `source/libs/paragui/src/core/pgapplication.cpp`, `source/libs/paragui/include/pgapplication.h` | On macOS, the game window is always resizable and scaled to ASC's screen size (`SDL_RenderSetLogicalSize`), also in windowed mode; after a full-screen start it is created at 90 % of the screen before it enters full screen. `UpdateScreen` clears the letterbox bars, `eventWindow` redraws on `SDL_WINDOWEVENT_SIZE_CHANGED`, and the new `PG_Application::IsMacFullScreen()` reads whether the window is in macOS full screen (`NSWindowStyleMaskFullScreen`). | The player switches between full screen and a window at any time with the standard Mac controls (green window button, *View › Enter Full Screen*, Ctrl+Cmd+F), see `doc/buildAndTest.md`, *Running the game*. | TASK-0028 |
 | `source/paradialog.h` | On macOS, `ASC_PG_App::isFullscreen()` returns `IsMacFullScreen()` instead of the mode chosen at start. | Map scrolling at the screen edges (`MainScreenWidget::mouseScrollChecker`) follows the current mode after switching. | TASK-0028 |
+| `source/asc-mainscreen.cpp`, `source/asc-mainscreen.h` | On macOS (`#ifdef __APPLE__`), `ASC_MainScreenWidget` does not create ASC's menu bar (`Menu`), and the map starts 15 instead of 30 pixels from the top. The new static signal `ASC_MainScreenWidget::sigIdle` reports every idle call of ParaGUI (`true` from the main event loop, `false` from the loop of a modal dialog), and `standardActionsAreLocked()` tells whether ASC has locked its menu (e.g. during a replay). | The Mac menu bar replaces ASC's menu bar (TASK-0036, see `doc/architecture.md`, *UI technology*); the facade executes the actions of the Mac menu in ASC's main event loop and dims them while ASC is busy. | TASK-0036 |
+| `source/actions/actioncontainer.h` | New methods `ActionContainer::canUndo()` and `canRedo()`. | The Mac menu dims *Undo* and *Redo* when there is nothing to undo or redo. | TASK-0036 |
 
 The ASC core is compiled with `-fwrapv` (`core/CMakeLists.txt`), because the code relies on
 signed integer overflow wrapping around (e.g. `bestDistance_p*3` in `source/ai/service.cpp`,
@@ -92,6 +94,8 @@ delivered as pull requests (TASK-0022, state as of 2026-12-01):
 | `asc-0001-fix-undefined-behavior-found-by-sanitizers.patch` | <https://github.com/ValHaris/asc-hq/pull/8> | open |
 | `asc-0002-macos-full-screen-with-menu-bar-and-switching.patch` | <https://github.com/ValHaris/asc-hq/pull/9> | open |
 | `asc-0003-arm64-alignment-of-tlibfiles.patch` | <https://github.com/ValHaris/asc-hq/pull/10> | open |
+
+The changes for the Mac menu bar (TASK-0036) are specific to asc-for-mac and not offered to ASC.
 
 ASC's main program (`source/sg.cpp`) is used unchanged: `core/CMakeLists.txt` compiles it with
 the definition `main=asc_game_main`, so the facade can call it (TASK-0013). The music files

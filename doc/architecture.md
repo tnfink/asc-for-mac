@@ -17,7 +17,7 @@ without a reason of their own.
 | Structure | Swift app → C++ facade → unchanged ASC core; game data in the app bundle |
 | Language and runtime | Swift 6.4 (Swift 6 language mode); C++11 for the ASC core, C++20 for the facade; macOS 27, Apple Silicon only |
 | Server-side framework | Not applicable |
-| UI technology | In-game UI unchanged (ParaGUI on SDL2); AppKit for app and menu bar, SwiftUI for separate windows |
+| UI technology | In-game UI (ParaGUI on SDL2) unchanged except the menu bar, which the Mac menu bar (AppKit) replaces; SwiftUI for separate windows |
 | Data storage | ASC file formats unchanged; user data in `~/Library/Application Support/asc-for-mac/`; Swift settings in `UserDefaults` |
 | 3rd party integration | Libraries via vcpkg at build time, linked statically; SDL2 |
 | Location of 3rd party artifacts | `thirdparty/asc/` via `git subtree` |
@@ -149,7 +149,8 @@ player's computer. Whether network games need a server is decided in TASK-0009 (
 **Decision:**
 
 - The **in-game UI** (map, dialogs, buttons) stays unchanged: ParaGUI draws it on SDL2, which
-  renders with Metal on macOS.
+  renders with Metal on macOS. Exception: ASC's menu bar is replaced by the Mac menu bar
+  (TASK-0036, see below).
 - **AppKit** for the app delegate and the menu bar, attached to the window and event loop that
   SDL creates.
 - **SwiftUI** for separate windows (e.g. About, Settings), hosted in AppKit windows.
@@ -197,6 +198,35 @@ current mode (small marked changes in ParaGUI and `source/paradialog.h`; user de
 alternatives were adding only the menu item in the app (switching then works only after a
 full-screen start, and edge scrolling keeps the start mode) and re-creating ASC's screen at the
 new size on each switch (sharper, but large changes to ASC's layout code).
+
+**Decision from TASK-0036 (user decision):** ASC's menu bar, drawn by ParaGUI on SDL, does not
+look good on macOS. It is replaced with menus in the Mac menu bar, developed in Swift with
+AppKit, which trigger ASC's user actions through the facade. This deviates from the original
+decision that the in-game UI stays unchanged. Details are in `doc/buildAndTest.md` (*Menus*).
+
+- **Structure** follows Apple's Human Interface Guidelines: ASC's *Options* becomes
+  *Settings…* (Cmd+,) in the app menu, together with *Sound Settings…* and *Email Settings…*;
+  *Main Menu…* goes to the top of the *Game* menu, so ASC's *Global* menu is dissolved; *Undo*
+  and *Redo* go into an *Edit* menu; ASC's *View* menu is merged into the View menu; ASC's
+  *Help* items go into a *Help* menu. The other ASC menus keep their names. Alternative: ASC's
+  menus with their names and order.
+- **Shortcuts:** Cmd instead of ASC's Ctrl where there is no conflict with standard Mac
+  shortcuts (none for *Cargo Summary* and *Unit Summary*, since Cmd+C and Cmd+F are Copy and
+  Find); *Load Game…* gets Cmd+O, the Mac convention for opening; Cmd+G and Cmd+T may be used,
+  since the app has no Find or font menu. Single keys are no menu shortcuts; ASC's own keys
+  keep working. Alternative: ASC's Ctrl shortcuts unchanged.
+- **Quit:** only the app's *Quit ASC for Mac* stays, with its behaviour from TASK-0013; ASC's
+  *Quit* is dropped. Alternative: the app's Quit also asks ASC's question.
+- **Debug menu:** only in Debug builds of the app. Alternatives: always, or not at all.
+- **Unavailable items** are dimmed and stay in their menus, as the Human Interface Guidelines
+  require; they are unavailable while ASC does not wait for input in its main event loop (e.g. a
+  dialog is open), while no game is loaded, and *Undo*/*Redo* without a step to undo or redo.
+- **Execution:** the facade queues the action, and ASC executes it at the next idle call of its
+  main event loop, not from the AppKit callback (which runs inside ASC's event handling).
+- **Changes in `thirdparty/asc/`** (marked, macOS only, see `doc/thirdparty.md`): ASC does not
+  create its menu bar and moves the map up; it reports idle calls of its event loops
+  (`ASC_MainScreenWidget::sigIdle`) and whether its menu is locked; `ActionContainer` tells
+  whether undo and redo are possible.
 
 ## Data storage
 

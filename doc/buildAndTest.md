@@ -183,9 +183,9 @@ Releases page as source code location (`scripts/licenses.json`).
 - The app sets up its AppKit menu bar and then calls the facade function `runGame`, which runs
   ASC's unchanged main program (`asc_game_main`, see *ASC core*) on the main thread. ASC creates
   the game window with SDL2 (in full screen by default; `ForceWindowedMode = true` in `asc2rc`
-  starts it in a window) and shows its startup map (`asc001.map`) with ASC's own menu bar; a new
-  game is started through ASC's menu **Game**. SDL uses the app's `NSApplication` and
-  menu bar, so About and Quit work while the game runs. When the game ends, the app quits.
+  starts it in a window) and shows its startup map (`asc001.map`); a new game is started
+  through the Mac menu **Game** (see *Menus*). SDL uses the app's `NSApplication` and menu bar,
+  so the menus, About and Quit work while the game runs. When the game ends, the app quits.
 - **Full screen and the menu bar** (TASK-0027): in full screen, the menu bar (About,
   Licenses…, Quit) appears when the pointer is moved to the top edge of the screen, as in other
   Mac apps in full screen. At the start, the window briefly animates into full screen. ASC's map
@@ -237,12 +237,143 @@ Releases page as source code location (`scripts/licenses.json`).
   an acceptance; the UI test uses it together with `--no-game`. The unit tests use a
   `UserDefaults` suite of their own, so no test depends on or changes the stored acceptance.
 - **Without the game:** started with the launch argument `--no-game`, the app does not start the
-  game; only the menu bar and the app's own windows (About, Licenses) are available, and Cmd+Q ends the
-  app immediately. The UI test uses it (TASK-0019).
+  game; only the menu bar and the app's own windows (About, Licenses) are available (the items
+  with ASC's actions are dimmed), and Cmd+Q ends the app immediately. The UI test uses it (TASK-0019).
 - **Music:** ASC's music files (`data/music/Makefile.am`) are not part of the ASC repository;
   they are kept in `thirdparty/asc-music/` (see `doc/thirdparty.md`) and copied by the build
   phase "Copy ASC game data" into `Contents/Resources/music/`. Music is switched on and off in
   ASC's dialog "Sound Settings" ("Enable Music").
+
+## Menus
+
+The Mac menu bar replaces ASC's own menu bar (TASK-0036, decision in `doc/architecture.md`,
+*UI technology*). On macOS, ASC does not create its menu bar (`Menu` in
+`thirdparty/asc/source/asc-mainscreen.cpp`), and the map starts as close to the top of the game
+screen as to its left edge.
+
+- **Structure** (Apple's Human Interface Guidelines): the app menu (About, Licenses…,
+  ASC's settings, Quit), *Game*, *Edit* (Undo, Redo), *View* (ASC's view items and Enter Full
+  Screen), *Action*, *Info*, *Message*, *Tools*, *Debug* (only in Debug builds, `#if DEBUG`) and
+  *Help*. The menus with ASC's actions are defined in `app/ASCforMac/AscMenus.swift`, the menu
+  bar is built in `app/ASCforMac/MainMenu.swift`.
+- **Actions:** a menu item calls the facade function `requestUserAction` with the name of ASC's
+  user action (enum `tuseractions` in `thirdparty/asc/source/sg.h`, e.g. `ua_savegame`). The
+  facade queues it, and ASC executes it (`executeUserAction`) at the next idle call of its main
+  event loop, like a click in its own menu, if it is still available then: AppKit calls the menu
+  while SDL processes the events inside one of ASC's event loops, so the action must not run
+  from there directly. Queuing does not check how long ago ASC was idle, because ASC's main loop
+  does not run while a Mac menu is open (the player may take seconds to choose an item); AppKit
+  lets the player choose only items that were available when the menu opened.
+- **Dimmed items:** AppKit asks `AscMenuController.validateMenuItem` before it shows a menu or
+  uses a shortcut; it returns the facade function `isUserActionAvailable`. An ASC item is
+  available only while the game runs, a game is loaded and ASC waits for input in its main event
+  loop: no dialog is open, nothing else runs (e.g. the AI) and ASC has not locked its menu (e.g.
+  during a replay). *Undo* and *Redo* are available only if there is a step to undo or redo.
+  The adapter learns this from `ASC_MainScreenWidget::sigIdle`: ParaGUI's main loop reports
+  idle about every millisecond, the loop of a modal dialog reports with `false`, and event loops
+  without idle calls stop the reports, so ASC counts as busy 300 ms after the last report of
+  the main loop. Unavailable items stay in their menus and are dimmed.
+- **Shortcuts:** Cmd instead of ASC's Ctrl where there is no conflict with standard Mac
+  shortcuts; ASC's own keys (Ctrl shortcuts, digits, ESC, F-keys) keep working, because ASC
+  handles them itself. Single keys are not shown in the menus.
+
+All items of ASC's menu bar and their place in the Mac menus (`AscMenusTests` checks that every
+item of ASC's `Menu::setup()` is in the Mac menus, except *Quit*):
+
+| ASC menu | ASC item (ASC key) | Mac menu | Mac item | Mac shortcut |
+|----------|--------------------|----------|----------|--------------|
+| Global | Options | ASC for Mac (app menu) | Settings… | Cmd+, |
+| Global | Sound options | ASC for Mac (app menu) | Sound Settings… | – |
+| Global | Email options | ASC for Mac (app menu) | Email Settings… | – |
+| Global | Main menu (ESC) | Game | Main Menu… | – |
+| Global | Quit (ctrl-q) | – | dropped: the app's *Quit ASC for Mac* (Cmd+Q) replaces it | – |
+| Game | New Game (ctrl-n) | Game | New Game… | Cmd+N |
+| Game | Load game (ctrl-l) | Game | Load Game… | Cmd+O |
+| Game | Load most recent game (ctrl-shift-l) | Game | Load Most Recent Game | Shift+Cmd+O |
+| Game | Save game (ctrl-s) | Game | Save Game… | Cmd+S |
+| Game | Continue network game (F3) | Game | Continue Network Game… | – |
+| Game | Most recent network game (Shift-F3) | Game | Continue Most Recent Network Game | – |
+| Game | Change Password | Game | Change Password… | – |
+| Game | supervise network game (F4) | Game | Supervise Network Game… | – |
+| Game | Diplomacy | Game | Diplomacy… | – |
+| Game | transfer Unit control | Game | Transfer Unit Control… | – |
+| Game | Transfer resources | Game | Transfer Resources… | – |
+| Game | Choose Technology | Game | Choose Technology… | – |
+| Game | Cancel Research | Game | Cancel Research… | – |
+| Game | Edit Player Data | Game | Edit Player Data… | – |
+| Action | Undo (ctrl-z) | Edit | Undo | Cmd+Z |
+| Action | Redo (ctrl-shift-z) | Edit | Redo | Shift+Cmd+Z |
+| Action | Manage Actions | Action | Manage Actions… | – |
+| Action | Manage Pending Tasks | Action | Manage Pending Tasks… | – |
+| Action | Run all pending tasks (ctrl-t) | Action | Run All Pending Tasks | Cmd+T |
+| Action | Save Script | Action | Save Script… | – |
+| Action | Run Script | Action | Run Script… | – |
+| Info | Vehicle types | Info | Vehicle Types… | – |
+| Info | Unit weapon range (3) | Info | Unit Weapon Range | – |
+| Info | Unit movement range (4) | Info | Unit Movement Range | – |
+| Info | Game Time | Info | Game Time… | – |
+| Info | unit Set information | Info | Unit Set Information… | – |
+| Info | unit guide dialog | Info | Unit Guide… | – |
+| Info | Terrain (7) | Info | Terrain… | – |
+| Info | Unit weight (8) | Info | Unit Weight… | – |
+| Info | Research | Info | Research… | – |
+| Info | Play time | Info | Play Time… | – |
+| Info | Cargo Summary (ctrl-c) | Info | Cargo Summary… | – |
+| Info | Unit Summary (ctrl-f) | Info | Unit Summary… | – |
+| Info | Unit Production Analysis | Info | Unit Production Analysis… | – |
+| Info | Mining Station Analysis | Info | Mining Station Analysis… | – |
+| Message | new message | Message | New Message… | – |
+| Message | new reminder (ctrl-r) | Message | New Reminder… | Cmd+R |
+| Message | view queued messages | Message | View Queued Messages… | – |
+| Message | view sent messages | Message | View Sent Messages… | – |
+| Message | view received messages | Message | View Received Messages… | – |
+| Message | view public journal | Message | View Public Journal… | – |
+| Message | write public journal entry | Message | Write Public Journal Entry… | – |
+| Tools | save Map as PNG | Tools | Save Map as PNG… | – |
+| Tools | save Screen as PCX | Tools | Save Screen as PCX | – |
+| Tools | select graphic set | Tools | Select Graphic Set… | – |
+| Tools | Goto coordinate (ctrl-g) | Tools | Go to Coordinate… | Cmd+G |
+| View | toggle Resourceview (1) | View | Toggle Resource View | – |
+| View | toggle unit shading (2) | View | Toggle Unit Shading | – |
+| View | show Pipeline net (9) | View | Show Pipeline Net | – |
+| View | show Visibility Range (0) | View | Show Visibility Range | – |
+| View | show reactionfire | View | Show Reaction Fire | – |
+| View | show unit info (ctrl-1) | View | Show Unit Info | Cmd+1 |
+| View | show unit experience (ctrl-2) | View | Show Unit Experience | Cmd+2 |
+| View | Button Panel | View | Button Panel | – |
+| View | Wind Panel | View | Wind Panel | – |
+| View | Unit Info Panel | View | Unit Info Panel | – |
+| View | Overview Map Panel | View | Overview Map Panel | – |
+| View | Map Control Panel | View | Map Control Panel | – |
+| View | Increase Map Zoom (KP+) | View | Increase Map Zoom | – |
+| View | Decrease Map Zoom (KP-) | View | Decrease Map Zoom | – |
+| View | Reset Map Zoom | View | Reset Map Zoom | – |
+| Debug | Show ASC search Path | Debug (only in Debug builds) | Show ASC Search Path | – |
+| Debug | SDL settings | Debug (only in Debug builds) | SDL Settings | – |
+| Debug | Locate File | Debug (only in Debug builds) | Locate File… | – |
+| Debug | test messages | Debug (only in Debug builds) | Test Messages | – |
+| Debug | view font | Debug (only in Debug builds) | View Font | – |
+| Debug | memory footprint | Debug (only in Debug builds) | Memory Footprint | – |
+| Debug | show event status | Debug (only in Debug builds) | Show Event Status | – |
+| Debug | clear image cache | Debug (only in Debug builds) | Clear Image Cache | – |
+| Debug | reload dialog theme | Debug (only in Debug builds) | Reload Dialog Theme | – |
+| Debug | Repaint display | Debug (only in Debug builds) | Repaint Display | – |
+| Debug | resource analysis | Debug (only in Debug builds) | Resource Analysis | – |
+| Debug | show techadapter | Debug (only in Debug builds) | Show Tech Adapter | – |
+| Debug | calc airplane endurance | Debug (only in Debug builds) | Calculate Airplane Endurance | – |
+| Debug | show game Parameters | Debug (only in Debug builds) | Show Game Parameters | – |
+| Debug | Recompute View | Debug (only in Debug builds) | Recompute View | – |
+| Debug | Create unit cost list | Debug (only in Debug builds) | Create Unit Cost List | – |
+| Debug | benchmark without view calc | Debug (only in Debug builds) | Benchmark without View Calculation | – |
+| Debug | benchmark with view calc | Debug (only in Debug builds) | Benchmark with View Calculation | – |
+| Debug | compiler benchmark (AI) | Debug (only in Debug builds) | Compiler Benchmark (AI) | – |
+| Debug | unit AI properties | Debug (only in Debug builds) | Unit AI Properties | – |
+| Debug | show packages used by map | Debug (only in Debug builds) | Show Packages Used by Map | – |
+| Debug | show unit movement info | Debug (only in Debug builds) | Show Unit Movement Info | – |
+| Debug | set game to require this program version | Debug (only in Debug builds) | Set Game to Require This Program Version | – |
+| Help | Keys | Help | Keys… | – |
+| Help | Map Layer | Help | Map Layers… | – |
+| Help | About | Help | About Advanced Strategic Command… | – |
 
 ## Facade
 
@@ -256,7 +387,11 @@ needed libraries from vcpkg into `build/core/libasc_all.a`, which the Xcode proj
 
 `scripts/test-app.sh` runs `xcodebuild test`:
 
-- `FacadeTests`: tests of the facade, e.g. that the ASC version comes from the ASC core.
+- `FacadeTests`: tests of the facade, e.g. that the ASC version comes from the ASC core and
+  that the user actions of the Mac menus are known and not available without the game.
+- `AscMenusTests`: the Mac menus (see *Menus*): every item of ASC's menu bar is in them except
+  *Quit*, the Debug menu is only in Debug builds, the shortcuts, the structure of the menu bar
+  and that the items are dimmed without the game.
 - `AppTests`: tests of the app's parts that run without the game window (versions, user data
   directory, no game start while hosting tests or with `--no-game`). Starting, playing and
   quitting the game are checked manually.
@@ -301,8 +436,10 @@ prints the result ("Long-game test: …" in the output).
 XCTest UI testing) with its own scheme `ASCforMacUITests` (QA measure S6). It starts the app
 with `--no-game` and checks that the app menu has About and Quit, that About opens a window
 showing the ASC core version and the app version with its build number, that "Licenses…" opens the licence window, which lists ASC with
-its licence, and that Cmd+Q ends the app. Quitting while the game runs (the
-question "Quit anyway?") is checked manually.
+its licence, that the menus with ASC's actions are in the menu bar and their items are dimmed
+without the game, and that Cmd+Q ends the app. Quitting while the game runs (the
+question "Quit anyway?") and the menus while the game runs (actions, dimmed items, shortcuts)
+are checked manually.
 
 - The UI test takes over mouse and keyboard while it runs (about half a minute); do not use the
   computer meanwhile. Therefore it is not part of `scripts/test-app.sh`,
@@ -376,7 +513,11 @@ normal build (`build/core`, `build/xcode`) is not instrumented.
    `brew --prefix llvm`, or via the environment variable `CLANG_TIDY`; it parses template
    bodies only when they are used (`-fdelayed-template-parsing`), because some of ASC's
    headers contain templates that Homebrew's newer clang rejects (TASK-0018),
-3. the Clang Static Analyzer (`clang++ --analyze`, included in Xcode) for the facade,
+3. the Clang Static Analyzer (`clang++ --analyze`, included in Xcode) for the facade, with
+   the compile flags of the CMake build; warning options are left out except `-Wno-…` options,
+   which ASC's headers need (e.g. `-Wno-missing-template-arg-list-after-template-kw` from
+   `core/CMakeLists.txt` for Loki 0.1.6, which the facade includes through
+   `asc-mainscreen.h`),
 4. the Xcode build, in which SwiftLint runs as package plugin (configured in `.swiftlint.yml`,
    `strict: true`) and compiler warnings are errors for the Swift app and the facade,
 5. that the SBOM `doc/sbom.spdx.json` is up to date (`scripts/create-sbom.sh --check`, see

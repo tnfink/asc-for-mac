@@ -85,7 +85,9 @@ for entry in json.load(open(db)):
             if a in ("-o", "-c"):
                 skip = a == "-o"
                 continue
-            if a == source or a.startswith("-W") or a.startswith("-M"):
+            # Warning options are dropped, except those that switch a diagnostic off: the ASC
+            # headers need them (e.g. -Wno-missing-template-arg-list-after-template-kw for Loki).
+            if a == source or (a.startswith("-W") and not a.startswith("-Wno-")) or a.startswith("-M"):
                 continue
             out.append(a)
         print(shlex.join(out))

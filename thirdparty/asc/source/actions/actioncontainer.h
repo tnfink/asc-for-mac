@@ -67,6 +67,12 @@ class ActionContainer {
       
       //! does a single redo step
       ActionResult redo( const Context& context );
+
+      // asc-for-mac: whether undo() and redo() have a step to do; the Mac menu dims Undo and
+      // Redo otherwise.
+      bool canUndo() const { return Actions::const_iterator(currentPos) != actions.begin(); };
+      bool canRedo() const { return Actions::const_iterator(currentPos) != actions.end(); };
+      // asc-for-mac: end of change
       
       //! reruns the necessary commands to propage take the changes done by setActive to the map
       ActionResult rerun( const Context& context );

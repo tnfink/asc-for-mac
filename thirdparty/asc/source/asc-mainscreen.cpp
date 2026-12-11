@@ -454,7 +454,14 @@ ASC_MainScreenWidget::ASC_MainScreenWidget( PG_Application& application )
 
    int mapWidth = Width() - 30;
 
+#ifdef __APPLE__
+   // asc-for-mac: there is no menu bar at the top (the Mac menu bar replaces it), so the map
+   // starts at the same distance from the top as from the left edge.
+   PG_Rect mapView(15,15,Width() - 200, Height() - 58);
+   // asc-for-mac: end of change
+#else
    PG_Rect mapView(15,30,Width() - 200, Height() - 73);
+#endif
 
    if ( CGameOptions::Instance()->panelColumns & 1 ) {
       mapView.x = 185;
@@ -468,8 +475,15 @@ ASC_MainScreenWidget::ASC_MainScreenWidget( PG_Application& application )
 
    setup( true, mapView );
 
+#ifdef __APPLE__
+   // asc-for-mac: the Mac menu bar (app/ASCforMac/AscMenus.swift) replaces ASC's menu bar; it
+   // executes ASC's user actions when ASC's main event loop is idle (see sigIdle).
+   PG_Application::GetApp()->sigAppIdle.connect( sigc::mem_fun( *this, &ASC_MainScreenWidget::appIdle ));
+   // asc-for-mac: end of change
+#else
    displayLogMessage ( 7, "done\n  Menu ");
    menu = new Menu(this, PG_Rect(15,0,Width()-200,20));
+#endif
 
    dataLoaderTicker();
    SetID( ASC_PG_App::mainScreenID );
@@ -509,6 +523,19 @@ ASC_MainScreenWidget::ASC_MainScreenWidget( PG_Application& application )
    // to persuade the linker to really link that file
    uselessCallToTextRenderAddons();
 }
+
+#ifdef __APPLE__
+// asc-for-mac: see sigIdle in asc-mainscreen.h. ParaGUI's main event loop passes the
+// application, the loop of a modal dialog passes the dialog.
+sigc::signal<void,bool> ASC_MainScreenWidget::sigIdle;
+
+bool ASC_MainScreenWidget :: appIdle( PG_MessageObject* msgObj )
+{
+   sigIdle( msgObj == PG_Application::GetApp() );
+   return false;
+}
+// asc-for-mac: end of change
+#endif
 
 void ASC_MainScreenWidget :: mapLayerChanged(bool b, const ASCString& name )
 {

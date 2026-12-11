@@ -21,6 +21,18 @@ void requestQuit() {
     ascadapter::requestQuit();
 }
 
+bool isKnownUserAction(const std::string& name) {
+    return ascadapter::isKnownUserAction(name);
+}
+
+bool isUserActionAvailable(const std::string& name) {
+    return ascadapter::isUserActionAvailable(name);
+}
+
+bool requestUserAction(const std::string& name) {
+    return ascadapter::requestUserAction(name);
+}
+
 std::string prepareCoreWithoutWindow(const GamePaths& paths) {
     return ascadapter::prepareCoreWithoutWindow({.executablePath = paths.executablePath,
                                                  .resourceDirectory = paths.resourceDirectory,

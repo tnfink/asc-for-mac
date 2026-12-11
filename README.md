@@ -3,7 +3,7 @@
 **Advanced Strategic Command (ASC)**, the free turn-based strategy game, now runs natively on
 your Mac.
 
-![ASC for Mac in full screen: the start map with units of two players, the game menu, the overview map and the unit information](doc/images/start-map.jpg)
+![ASC for Mac in full screen: the start map with the open Game menu in the Mac menu bar, the overview map and the unit information](doc/images/start-map.jpg)
 
 ## The game
 
@@ -19,7 +19,8 @@ factories, research new technologies and manage your resources, one turn at a ti
 - **Several players** on one Mac (hot seat) or by e-mail (play by e-mail).
 - **The original game**, unchanged: ASC for Mac uses the same game code, maps and campaigns as
   ASC on Windows and Linux (website: <https://www.asc-hq.org>).
-- **A real Mac app**: the Mac menu bar, full screen or a window (switch with *Ctrl+Cmd+F*), a
+- **A real Mac app**: the game's menus in the Mac menu bar, with the usual shortcuts such as
+  *Cmd+S* to save, full screen or a window (switch with *Ctrl+Cmd+F*), a
   signed and notarized download from Apple, free and open source under the GPL.
 
 ## Install and start
@@ -41,7 +42,8 @@ At the first start:
   License and comes without warranty. *Show Licence* shows the licence, *Accept* starts the game,
   *Decline* quits.
 
-The game then starts in full screen with ASC's start map and menu bar (*Ctrl+Cmd+F* or
+The game then starts in full screen with ASC's start map. Its menus are in the Mac menu bar,
+which appears when you move the pointer to the top edge of the screen (*Ctrl+Cmd+F* or
 *View › Enter Full Screen* switches between full screen and a window). Save games and settings are stored in
 `~/Library/Application Support/asc-for-mac/`.
 

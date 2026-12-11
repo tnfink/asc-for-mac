@@ -34,6 +34,27 @@ int runGame(const GamePaths& paths);
 /// Does nothing if the game is not running.
 void requestQuit();
 
+// The Mac menu (TASK-0036): it replaces ASC's menu bar and triggers ASC's user actions. An
+// action is named like ASC's enum tuseractions (thirdparty/asc/source/sg.h), e.g.
+// "ua_savegame". All functions are called on the main thread.
+
+/// Whether `name` is one of the user actions of ASC's menu bar that the Mac menu may trigger.
+/// ASC's "Quit" ("ua_exitgame") is not one of them; the app's Quit replaces it.
+bool isKnownUserAction(const std::string& name);
+
+/// Whether the user action can be used now: the game runs, a game is loaded, ASC waits for
+/// input in its main event loop (no dialog open, nothing else running, menu not locked) and,
+/// for "ua_undo" and "ua_redo", there is a step to undo or redo. False for unknown names and
+/// while the game does not run.
+bool isUserActionAvailable(const std::string& name);
+
+/// Queues the user action; ASC executes it in its main event loop as soon as it is idle, like
+/// a click in ASC's own menu, if it is still available then (see isUserActionAvailable).
+/// Returns false (and queues nothing) if the action is unknown or the game does not run or has
+/// no game loaded. It does not require that ASC was idle just now: while a Mac menu is open,
+/// ASC's main loop does not run.
+bool requestUserAction(const std::string& name);
+
 // Using the ASC core without a window, e.g. for automated tests (performance smoke test,
 // TASK-0018; AI-only long games with saving and loading, TASK-0017; meant to be reused for
 // loading maps and save games, TASK-0015). Not to be combined with runGame in the same process.

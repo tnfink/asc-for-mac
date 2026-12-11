@@ -69,7 +69,17 @@ class ASC_MainScreenWidget : public MainScreenWidget {
       
       void showMovementRange( GameMap* gamemap, const MapCoordinate& pos );
       void showWeaponRange( GameMap* gamemap, const MapCoordinate& pos );
-      
+
+#ifdef __APPLE__
+      // asc-for-mac: the Mac menu bar replaces ASC's menu bar (see doc/architecture.md).
+      //! whether the standard actions (e.g. the menu) are locked, e.g. during a replay
+      bool standardActionsAreLocked() const { return standardActionsLocked > 0; };
+      /** emitted whenever ParaGUI is idle: with true in ASC's main event loop (the main screen
+          waits for input, no dialog is open), with false in the loop of a modal dialog */
+      static sigc::signal<void,bool> sigIdle;
+      // asc-for-mac: end of change
+#endif
+
       ~ASC_MainScreenWidget() { };
    protected:
       NewGuiHost* guiHost;
@@ -90,6 +100,11 @@ class ASC_MainScreenWidget : public MainScreenWidget {
       list<int> lockOptionStack;
    private:
       void mapLayerChanged(bool b, const ASCString& name );
+#ifdef __APPLE__
+      // asc-for-mac: emits sigIdle (see above).
+      bool appIdle( PG_MessageObject* msgObj );
+      // asc-for-mac: end of change
+#endif
       
 };
 

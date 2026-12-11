@@ -11,6 +11,7 @@
 		F6E9625240A700749F2FE8AD /* bf:app:AppDelegate.swift */ = {isa = PBXBuildFile; fileRef = 547EC55882123C0A92D9AE52 /* AppDelegate.swift */; };
 		833D8F15214E291C512E6C46 /* bf:app:AppInfo.swift */ = {isa = PBXBuildFile; fileRef = 5AEE2F70CF6940765D1D25FC /* AppInfo.swift */; };
 		FFC50D013918868D9EE1A41C /* bf:app:MainMenu.swift */ = {isa = PBXBuildFile; fileRef = A06DBDEB3EB48F9C08B302AE /* MainMenu.swift */; };
+		C3E5A7091B2D4F6081A3C401 /* bf:app:AscMenus.swift */ = {isa = PBXBuildFile; fileRef = C3E5A7091B2D4F6081A3C402 /* AscMenus.swift */; };
 		A9A5B54D77F220DA90E5E066 /* bf:app:Game.swift */ = {isa = PBXBuildFile; fileRef = C310FC41D9E021A082696BE7 /* Game.swift */; };
 		212E8AA70A6D638B51CC2734 /* bf:app:main.swift */ = {isa = PBXBuildFile; fileRef = 3866FF4F7A0AB40ECB8D4599 /* main.swift */; };
 		B988B05950877765AEDB36CA /* bf:test:FacadeTests.swift */ = {isa = PBXBuildFile; fileRef = 13C5AC39FE12A1133AF8AFEB /* FacadeTests.swift */; };
@@ -21,6 +22,7 @@
 		E5A7C9B1D3F5A7C9B1D3E501 /* bf:app:LicenseAgreement.swift */ = {isa = PBXBuildFile; fileRef = E5A7C9B1D3F5A7C9B1D3E502 /* LicenseAgreement.swift */; };
 		E5A7C9B1D3F5A7C9B1D3E503 /* bf:app:LicenseAgreementView.swift */ = {isa = PBXBuildFile; fileRef = E5A7C9B1D3F5A7C9B1D3E504 /* LicenseAgreementView.swift */; };
 		B2D4F6081A3C5E7F90A1C305 /* bf:test:LicenseInfoTests.swift */ = {isa = PBXBuildFile; fileRef = B2D4F6081A3C5E7F90A1C306 /* LicenseInfoTests.swift */; };
+		C3E5A7091B2D4F6081A3C403 /* bf:test:AscMenusTests.swift */ = {isa = PBXBuildFile; fileRef = C3E5A7091B2D4F6081A3C404 /* AscMenusTests.swift */; };
 		D4F6A8103C5E7A9B2D4F6E01 /* bf:test:PerformanceTests.swift */ = {isa = PBXBuildFile; fileRef = D4F6A8103C5E7A9B2D4F6E02 /* PerformanceTests.swift */; };
 		F6B8D0A2C4E6F8B0D2A4C601 /* bf:test:LongGameTests.swift */ = {isa = PBXBuildFile; fileRef = F6B8D0A2C4E6F8B0D2A4C602 /* LongGameTests.swift */; };
 		A1C3E5F70B2D4F6081A3C501 /* bf:uitest:MenuBarUITests.swift */ = {isa = PBXBuildFile; fileRef = A1C3E5F70B2D4F6081A3C502 /* MenuBarUITests.swift */; };
@@ -235,6 +237,7 @@
 		547EC55882123C0A92D9AE52 /* fr:app:AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5AEE2F70CF6940765D1D25FC /* fr:app:AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		A06DBDEB3EB48F9C08B302AE /* fr:app:MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
+		C3E5A7091B2D4F6081A3C402 /* fr:app:AscMenus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscMenus.swift; sourceTree = "<group>"; };
 		C310FC41D9E021A082696BE7 /* fr:app:Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
 		B2D4F6081A3C5E7F90A1C302 /* fr:app:LicenseInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseInfo.swift; sourceTree = "<group>"; };
 		B2D4F6081A3C5E7F90A1C304 /* fr:app:LicensesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicensesView.swift; sourceTree = "<group>"; };
@@ -247,6 +250,7 @@
 		13C5AC39FE12A1133AF8AFEB /* fr:test:FacadeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacadeTests.swift; sourceTree = "<group>"; };
 		7B3D5F1A2C4E6081A3C5D7E9 /* fr:test:AppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTests.swift; sourceTree = "<group>"; };
 		B2D4F6081A3C5E7F90A1C306 /* fr:test:LicenseInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseInfoTests.swift; sourceTree = "<group>"; };
+		C3E5A7091B2D4F6081A3C404 /* fr:test:AscMenusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscMenusTests.swift; sourceTree = "<group>"; };
 		D4F6A8103C5E7A9B2D4F6E02 /* fr:test:PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
 		F6B8D0A2C4E6F8B0D2A4C602 /* fr:test:LongGameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongGameTests.swift; sourceTree = "<group>"; };
 		3BAF0EE5E309EF062722EB7E /* fr:test:UnittesterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnittesterTests.swift; sourceTree = "<group>"; };
@@ -257,6 +261,7 @@
 				3866FF4F7A0AB40ECB8D4599,
 				547EC55882123C0A92D9AE52,
 				A06DBDEB3EB48F9C08B302AE,
+				C3E5A7091B2D4F6081A3C402,
 				5AEE2F70CF6940765D1D25FC,
 				4753E930128E3FD9D7D876B9,
 				C310FC41D9E021A082696BE7,
@@ -287,6 +292,7 @@
 				3BAF0EE5E309EF062722EB7E,
 				7B3D5F1A2C4E6081A3C5D7E9,
 				B2D4F6081A3C5E7F90A1C306,
+				C3E5A7091B2D4F6081A3C404,
 				D4F6A8103C5E7A9B2D4F6E02,
 				F6B8D0A2C4E6F8B0D2A4C602,
 			); path = app/ASCforMacTests; sourceTree = "<group>"; name = ASCforMacTests; };
@@ -305,6 +311,7 @@
 				212E8AA70A6D638B51CC2734,
 				F6E9625240A700749F2FE8AD,
 				FFC50D013918868D9EE1A41C,
+				C3E5A7091B2D4F6081A3C401,
 				833D8F15214E291C512E6C46,
 				4F7A4FF7336E0E34B8A125EA,
 				A9A5B54D77F220DA90E5E066,
@@ -320,6 +327,7 @@
 				3D8D10660C06C15CFA5A8706,
 				5E1C7A3B9D2F4E6081A3C5D7,
 				B2D4F6081A3C5E7F90A1C305,
+				C3E5A7091B2D4F6081A3C403,
 				D4F6A8103C5E7A9B2D4F6E01,
 				F6B8D0A2C4E6F8B0D2A4C601,
 			); runOnlyForDeploymentPostprocessing = 0; };

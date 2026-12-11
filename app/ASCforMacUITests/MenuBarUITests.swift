@@ -1,5 +1,6 @@
-// MenuBarUITests.swift - UI test of the menu bar (app and View menu), the About and Licenses
-// windows, the agreement of the first start and Quit (QA measure S6, see doc/qameasures.md).
+// MenuBarUITests.swift - UI test of the menu bar (app menu, View menu and the menus with ASC's
+// actions, TASK-0036), the About and Licenses windows, the agreement of the first start and
+// Quit (QA measure S6, see doc/qameasures.md).
 // The app is started without the game (launch argument --no-game), so the test does not need
 // ASC's game window and does not touch the user's data; the agreement is shown with
 // --show-agreement, which does not store an acceptance.
@@ -109,6 +110,43 @@ final class MenuBarUITests: XCTestCase {
         viewMenu.click()
         // Switching itself needs the game window and is checked manually (TASK-0028).
         XCTAssertTrue(app.menuItems["Enter Full Screen"].waitForExistence(timeout: 5))
+        app.typeKey(.escape, modifierFlags: [])
+        app.terminate()
+    }
+
+    func testAscsMenusAreInTheMacMenuBar() {
+        let app = launchApp()
+        // The menus that replace ASC's own menu bar (TASK-0036); Debug only in Debug builds,
+        // which the UI test uses.
+        for title in ["Game", "Edit", "View", "Action", "Info", "Message", "Tools", "Debug", "Help"] {
+            XCTAssertTrue(app.menuBars.menuBarItems[title].waitForExistence(timeout: 5), title)
+        }
+        XCTAssertFalse(app.menuBars.menuBarItems["Global"].exists)
+        app.terminate()
+    }
+
+    func testAscsItemsAreDimmedWithoutTheGame() {
+        let app = launchApp()
+        // Without the game (--no-game) no ASC action is available: the items stay in their
+        // menus and are dimmed (Apple's Human Interface Guidelines).
+        let gameMenu = app.menuBars.menuBarItems["Game"]
+        XCTAssertTrue(gameMenu.waitForExistence(timeout: 5))
+        gameMenu.click()
+        let saveItem = app.menuItems["Save Game…"]
+        XCTAssertTrue(saveItem.waitForExistence(timeout: 5))
+        XCTAssertFalse(saveItem.isEnabled)
+        XCTAssertTrue(app.menuItems["Main Menu…"].exists)
+        app.typeKey(.escape, modifierFlags: [])
+
+        app.menuBars.menuBarItems["Edit"].click()
+        XCTAssertTrue(app.menuItems["Undo"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.menuItems["Undo"].isEnabled)
+        app.typeKey(.escape, modifierFlags: [])
+
+        openAppMenu(of: app)
+        XCTAssertTrue(app.menuItems["Settings…"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.menuItems["Settings…"].isEnabled)
+        XCTAssertTrue(app.menuItems["About \(appName)"].isEnabled)
         app.typeKey(.escape, modifierFlags: [])
         app.terminate()
     }

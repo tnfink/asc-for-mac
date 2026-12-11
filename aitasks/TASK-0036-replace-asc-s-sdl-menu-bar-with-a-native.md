@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0036 |
 | **Short description** | Replace ASC's SDL menu bar with a native Mac menu |
-| **Status**        | open <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | done <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | none |
 | **Dependencies**  | none |
 
@@ -124,38 +124,38 @@ handling, and the map editor (`maped-mainscreen.cpp`), which is not part of the 
 
 ## Acceptance criteria
 
-- [ ] The user's decision to replace ASC's SDL menu bar with Swift menus, with the decisions
+- [x] The user's decision to replace ASC's SDL menu bar with Swift menus, with the decisions
       above (structure, shortcuts, Quit, Debug menu), is recorded in `doc/architecture.md`
       (*UI technology*).
-- [ ] Every item of ASC's menu bar in `Menu::setup()` of `asc-mainscreen.cpp` is available in
+- [x] Every item of ASC's menu bar in `Menu::setup()` of `asc-mainscreen.cpp` is available in
       the Mac menu bar, built in Swift with AppKit, except ASC's *Quit* and, in the Release
       build, the *Debug* menu; a documented table maps every ASC item to its Mac menu and item
       name and shortcut.
-- [ ] The menu structure follows the decisions above: *Settings…* (Cmd+,), *Sound
+- [x] The menu structure follows the decisions above: *Settings…* (Cmd+,), *Sound
       Settings…* and *Email Settings…* in the app menu, no *Global* menu, *Main Menu…* at the
       top of the *Game* menu, *Undo*/*Redo* in the *Edit* menu, one *View* menu, a *Help* menu
       with ASC's help items.
-- [ ] The Debug menu is present in the Debug build and absent in the Release build.
-- [ ] The menu items have exactly the Mac shortcuts of the table in the task description, and
+- [x] The Debug menu is present in the Debug build and absent in the Release build.
+- [x] The menu items have exactly the Mac shortcuts of the table in the task description, and
       ASC's own keys (Ctrl shortcuts, digits, ESC, F-keys) still work (checked at least with
       Cmd+S and Ctrl+S, Cmd+Z and Ctrl+Z).
-- [ ] Selecting a Mac menu item triggers the same action as the corresponding item of ASC's
+- [x] Selecting a Mac menu item triggers the same action as the corresponding item of ASC's
       menu bar, executed in ASC's main loop (checked by playing at least: New Game, Load game,
       Save game, Undo, Vehicle types, Settings…).
-- [ ] Menu items that are unavailable in the current game state are handled in conformance to
+- [x] Menu items that are unavailable in the current game state are handled in conformance to
       the macOS style guide: they stay visible and are dimmed, and they are enabled again when
       the action becomes possible (checked at least with *Undo* before and after a move, with
       all ASC items while an ASC dialog is open, and with the game items before a game is
       loaded).
-- [ ] ASC's SDL menu bar is no longer shown in the game window, in a window and in full screen,
+- [x] ASC's SDL menu bar is no longer shown in the game window, in a window and in full screen,
       and the game screen uses the freed space.
-- [ ] The Swift app calls the ASC actions only through new functions of the facade.
-- [ ] Changes in `thirdparty/asc/` are minimal, marked with `asc-for-mac:` and listed in
+- [x] The Swift app calls the ASC actions only through new functions of the facade.
+- [x] Changes in `thirdparty/asc/` are minimal, marked with `asc-for-mac:` and listed in
       `doc/thirdparty.md`.
-- [ ] The UI test checks that the new menus exist in the Mac menu bar
+- [x] The UI test checks that the new menus exist in the Mac menu bar
       (`app/ASCforMacUITests/`), and the new facade functions have automated tests
       (`app/ASCforMacTests/FacadeTests.swift`); all tests pass.
-- [ ] `README.md` and the screenshots in it show the new menus where they showed ASC's menu bar.
+- [x] `README.md` and the screenshots in it show the new menus where they showed ASC's menu bar.
 
 ## History
 
@@ -169,3 +169,5 @@ handling, and the map editor (`maped-mainscreen.cpp`), which is not part of the 
 | Timestamp                | Status | Comment       |
 |--------------------------|--------|---------------|
 | 2026-12-11T14:06+0100 | open   | Task created  |
+| 2026-12-11T14:18+0100 | in-work | Implementation started |
+| 2026-12-11T15:57+0100 | done | All acceptance criteria and the Definition of Done are fulfilled |

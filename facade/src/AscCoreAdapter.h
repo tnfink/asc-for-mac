@@ -25,6 +25,13 @@ int runGame(const GamePaths& paths);
 
 void requestQuit();
 
+// The Mac menu (see ascfacade::isKnownUserAction and the following functions in AscFacade.h).
+bool isKnownUserAction(const std::string& name);
+
+bool isUserActionAvailable(const std::string& name);
+
+bool requestUserAction(const std::string& name);
+
 // See ascfacade::MapInfo and the functions without a window in AscFacade.h.
 struct MapInfo {
     std::string error;
