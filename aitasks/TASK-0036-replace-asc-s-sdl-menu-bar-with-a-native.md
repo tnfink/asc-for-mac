@@ -47,19 +47,39 @@ like the existing menus in `app/ASCforMac/MainMenu.swift`).
   - ASC's *View* menu is merged into the existing View menu.
   - ASC's *Help* items (*Keys*, *Map Layer*, ASC's *About*) go into a *Help* menu; the app's
     *About ASC for Mac* in the app menu stays.
-  - The other ASC menus keep their names (*Global* may be renamed or dissolved if all its
-    items have moved). Item names may be changed to Mac title case and `…` for items that open
+  - ASC's *Global* menu is dissolved (user decision): *Sound options* and *Email options*
+    become *Sound Settings…* and *Email Settings…* in the app menu below *Settings…*;
+    *Main menu* becomes *Main Menu…* at the top of the *Game* menu.
+  - The other ASC menus (*Game*, *Action*, *Info*, *Message*, *Tools*, *Debug*) keep their
+    names and order. Item names may be changed to Mac title case and `…` for items that open
     a dialog; the menu names, the item names and the mapping to ASC's items are documented.
 - **Quit:** only the app's *Quit ASC for Mac* (Cmd+Q) stays, with its current behaviour
   (`doc/architecture.md`, *Clarifications from TASK-0013*); ASC's *Quit* item is dropped
   (user decision).
 - **Debug menu:** ASC's *Debug* menu is shown only in Debug builds of the app, not in the
   released app (Release build; user decision).
-- **Keyboard shortcuts** (user decision): menu items get Cmd shortcuts instead of ASC's Ctrl
-  shortcuts where they do not conflict with standard Mac shortcuts (e.g. Cmd+Q, Cmd+H, Cmd+W,
-  Cmd+C, Cmd+F, Cmd+, ); single-key shortcuts (digits, ESC, F-keys, KP+/KP-) are not menu key
-  equivalents. ASC's own keys, including the Ctrl shortcuts, keep working as before. The
-  resulting shortcuts are documented.
+- **Keyboard shortcuts** (user decisions): menu items get Cmd shortcuts instead of ASC's Ctrl
+  shortcuts where they do not conflict with standard Mac shortcuts; single-key shortcuts
+  (digits, ESC, F-keys, KP+/KP-) are not menu key equivalents. ASC's own keys, including the
+  Ctrl shortcuts, keep working as before. This gives:
+
+  | ASC item (ASC key)                      | Mac shortcut              |
+  |-----------------------------------------|---------------------------|
+  | Options                                 | Cmd+, (*Settings…*)       |
+  | New Game (Ctrl+N)                       | Cmd+N                     |
+  | Load game (Ctrl+L)                      | Cmd+O (Mac convention)    |
+  | Load most recent game (Ctrl+Shift+L)    | Cmd+Shift+O               |
+  | Save game (Ctrl+S)                      | Cmd+S                     |
+  | Undo (Ctrl+Z) / Redo (Ctrl+Shift+Z)     | Cmd+Z / Cmd+Shift+Z       |
+  | Run all pending tasks (Ctrl+T)          | Cmd+T                     |
+  | new reminder (Ctrl+R)                   | Cmd+R                     |
+  | Goto coordinate (Ctrl+G)                | Cmd+G                     |
+  | show unit info / experience (Ctrl+1/2)  | Cmd+1 / Cmd+2             |
+  | Cargo Summary (Ctrl+C)                  | none (Cmd+C is Copy)      |
+  | Unit Summary (Ctrl+F)                   | none (Cmd+F is Find)      |
+  | Quit (Ctrl+Q)                           | dropped, app's Cmd+Q      |
+
+  Cmd+G and Cmd+T may be used because the app has no Find or font menu (user decision).
 - **Unavailable menu items** are handled in conformance to the macOS style guide (Apple's
   Human Interface Guidelines, *Menus*): an item that cannot be used in the current game state
   stays in its menu and is shown dimmed (disabled) instead of being hidden, and it becomes
@@ -71,7 +91,13 @@ like the existing menus in `app/ASCforMac/MainMenu.swift`).
   - *Undo* and *Redo* are dimmed when there is nothing to undo or redo.
 
   Further availability rules may be added where ASC's state allows it cheaply; the rules are
-  documented.
+  documented. Notes for the implementation: ASC has neither a query for "undo/redo possible"
+  (`actions/actioncontainer.h` only offers `undo()`/`redo()`) nor a central count of open
+  modal dialogs (dialogs run their own event loops, e.g. `ASC_PG_Dialog::RunModal()` in
+  `paradialog.h`). A simple general rule is that ASC items are enabled only while ASC's main
+  screen waits for input in its own event loop; anything else needs small marked additions in
+  `thirdparty/asc/`. The dimming also prevents queued actions from reaching the event loop of a
+  dialog.
 
 ### Constraints
 
@@ -105,12 +131,14 @@ handling, and the map editor (`maped-mainscreen.cpp`), which is not part of the 
       the Mac menu bar, built in Swift with AppKit, except ASC's *Quit* and, in the Release
       build, the *Debug* menu; a documented table maps every ASC item to its Mac menu and item
       name and shortcut.
-- [ ] The menu structure follows the decisions above: *Settings…* (Cmd+,) in the app menu,
-      *Undo*/*Redo* in the *Edit* menu, one *View* menu, a *Help* menu with ASC's help items.
+- [ ] The menu structure follows the decisions above: *Settings…* (Cmd+,), *Sound
+      Settings…* and *Email Settings…* in the app menu, no *Global* menu, *Main Menu…* at the
+      top of the *Game* menu, *Undo*/*Redo* in the *Edit* menu, one *View* menu, a *Help* menu
+      with ASC's help items.
 - [ ] The Debug menu is present in the Debug build and absent in the Release build.
-- [ ] Menu items have Cmd shortcuts instead of ASC's Ctrl shortcuts where there is no conflict
-      with standard Mac shortcuts; ASC's own keys (Ctrl shortcuts, digits, ESC, F-keys) still
-      work.
+- [ ] The menu items have exactly the Mac shortcuts of the table in the task description, and
+      ASC's own keys (Ctrl shortcuts, digits, ESC, F-keys) still work (checked at least with
+      Cmd+S and Ctrl+S, Cmd+Z and Ctrl+Z).
 - [ ] Selecting a Mac menu item triggers the same action as the corresponding item of ASC's
       menu bar, executed in ASC's main loop (checked by playing at least: New Game, Load game,
       Save game, Undo, Vehicle types, Settings…).
