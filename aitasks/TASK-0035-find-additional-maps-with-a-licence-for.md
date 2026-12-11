@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0035 |
 | **Short description** | Find additional maps with a licence for the distribution |
-| **Status**        | open <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | aborted <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | http://battle-planet.de/pbp/board3/viewforum.php?f=23 |
 | **Dependencies**  | none |
 
@@ -82,3 +82,6 @@ classification above.
 | Timestamp                | Status | Comment       |
 |--------------------------|--------|---------------|
 | 2026-12-09T17:02+0100 | open   | Task created  |
+| 2026-12-09T17:09+0100 | in-work | Implementation started |
+| 2026-12-09T17:09+0100 | waiting | The forum battle-planet.de refuses automated access (HTTP 403); waiting for the user to decide how to read it |
+| 2026-12-09T17:28+0100 | aborted | User decision: the forum battle-planet.de refuses automated access (HTTP 403), and the effort of reading it by hand is not worth it |
