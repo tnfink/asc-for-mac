@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0039 |
 | **Short description** | Update the ASC subtree with the merged pull requests |
-| **Status**        | open <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | https://github.com/ValHaris/asc-hq/pull/8, https://github.com/ValHaris/asc-hq/pull/9, https://github.com/ValHaris/asc-hq/pull/10 |
 | **Dependencies**  | TASK-0022 |
 
@@ -99,3 +99,4 @@ ASC, and creating or publishing a release.
 | Timestamp                | Status | Comment       |
 |--------------------------|--------|---------------|
 | 2026-12-12T16:46+0100 | open   | Task created  |
+| 2026-12-12T16:54+0100 | in-work | Implementation started |
