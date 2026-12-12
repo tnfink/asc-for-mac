@@ -142,9 +142,9 @@ void    AI :: setup (void)
 }
 
 
-// asc-for-mac: use the pointer pgApp (paradialog.cpp) instead of &getPGApplication(), which
-// dereferences a null pointer when there is no ParaGUI application (e.g. in unittester); the
-// compiler may then remove the null check below (found by UndefinedBehaviorSanitizer).
+// getPGApplication() dereferences pgApp, which is NULL when there is no ParaGUI application
+// (e.g. in unittester). Taking the address of that reference is undefined behavior and lets
+// the compiler remove the null check below. Found by UndefinedBehaviorSanitizer.
 extern ASC_PG_App* pgApp;
 
 void AI::checkKeys ( void )

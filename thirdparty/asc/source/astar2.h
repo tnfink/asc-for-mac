@@ -49,9 +49,8 @@ class AStar3D {
 
        struct hash_MapCoordinate3D {
           size_t operator()(const MapCoordinate3D &h) const{
-             // asc-for-mac: shift as unsigned; shifting the negative coordinate -1 left is
-             // undefined behavior (found by UndefinedBehaviorSanitizer). Converting back to
-             // int keeps the original hash values.
+             // Shift as unsigned: left-shifting a negative coordinate (e.g. -1) is undefined
+             // behavior. Converting back to int keeps the hash values unchanged.
              return int(unsigned(h.x) ^ (unsigned(h.y) << 12) ^ (unsigned(h.getNumericalHeight()) << 24));
           }
        };

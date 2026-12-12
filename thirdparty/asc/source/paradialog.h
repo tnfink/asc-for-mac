@@ -94,9 +94,8 @@ class StartupScreen: public sigc::trackable {
        void Quit ();
 
 #ifdef __APPLE__
-       // asc-for-mac: the player can switch between full screen and a window at any time.
+       // The player can switch between full screen and a window at any time.
        bool isFullscreen() { return IsMacFullScreen(); };
-       // asc-for-mac: end of change
 #else
        bool isFullscreen() { return fullScreen; };
 #endif
