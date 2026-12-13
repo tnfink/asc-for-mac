@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0039 |
 | **Short description** | Update the ASC subtree with the merged pull requests |
-| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | done <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | https://github.com/ValHaris/asc-hq/pull/8, https://github.com/ValHaris/asc-hq/pull/9, https://github.com/ValHaris/asc-hq/pull/10 |
 | **Dependencies**  | TASK-0022 |
 
@@ -85,7 +85,7 @@ ASC, and creating or publishing a release.
 - [x] `scripts/test-app.sh`, `scripts/test-sanitizers.sh`, `scripts/test-coverage.sh` and `scripts/check.sh` succeed.
 - [x] `scripts/test-ui.sh` and `scripts/test-long-game.sh` succeed.
 - [x] The game started with `scripts/run.sh` runs in full screen and in a window, switching between them works, and the Mac menu works (checked with the running game).
-- [ ] The CI run for the pushed commit succeeds (`gh run list --workflow ci.yml`).
+- [x] The CI run for the pushed commit succeeds (`gh run list --workflow ci.yml`).
 
 ## History
 
@@ -100,3 +100,4 @@ ASC, and creating or publishing a release.
 |--------------------------|--------|---------------|
 | 2026-12-12T16:46+0100 | open   | Task created  |
 | 2026-12-12T16:54+0100 | in-work | Implementation started |
+| 2026-12-13T17:24+0100 | done | All acceptance criteria and the Definition of Done are fulfilled |
