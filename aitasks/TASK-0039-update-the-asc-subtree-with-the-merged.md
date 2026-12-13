@@ -73,18 +73,18 @@ ASC, and creating or publishing a release.
 
 ## Acceptance criteria
 
-- [ ] The state of each of the pull requests #8, #9 and #10 was checked with `gh pr view` before starting and is merged.
-- [ ] The subtree `thirdparty/asc/` is updated with `git subtree pull` from `ValHaris/asc-hq` `master` (merge commit with full history, no `--squash`) to a commit that contains the merge commits of #8, #9 and #10.
-- [ ] No local change of the three pull requests remains in `thirdparty/asc/`: `grep -rn "asc-for-mac:" thirdparty/asc` shows only the remaining changes listed in `doc/thirdparty.md`.
-- [ ] `thirdparty/upstream-patches/` contains none of the three patches.
-- [ ] `doc/thirdparty.md` shows the new commit, date and version of the subtree; its table of changes lists exactly the remaining local changes, and the command given there shows exactly these changes.
-- [ ] `core/asc-sources.cmake` matches the source lists in `thirdparty/asc/CMakeLists.txt`.
-- [ ] `ascCommit` in `scripts/sbom-components.json` is the new upstream commit, and `scripts/create-sbom.sh --check` succeeds.
-- [ ] `grep -rn` for the old ASC version outside `thirdparty/`, `build/`, `aitasks/` and the TASK-0005 record finds nothing, if the version changed.
-- [ ] `scripts/build.sh` and `scripts/build.sh --release` succeed.
-- [ ] `scripts/test-app.sh`, `scripts/test-sanitizers.sh`, `scripts/test-coverage.sh` and `scripts/check.sh` succeed.
-- [ ] `scripts/test-ui.sh` and `scripts/test-long-game.sh` succeed.
-- [ ] The game started with `scripts/run.sh` runs in full screen and in a window, switching between them works, and the Mac menu works (checked with the running game).
+- [x] The state of each of the pull requests #8, #9 and #10 was checked with `gh pr view` before starting and is merged.
+- [x] The subtree `thirdparty/asc/` is updated with `git subtree pull` from `ValHaris/asc-hq` `master` (merge commit with full history, no `--squash`) to a commit that contains the merge commits of #8, #9 and #10.
+- [x] No local change of the three pull requests remains in `thirdparty/asc/`: `grep -rn "asc-for-mac:" thirdparty/asc` shows only the remaining changes listed in `doc/thirdparty.md`.
+- [x] `thirdparty/upstream-patches/` contains none of the three patches.
+- [x] `doc/thirdparty.md` shows the new commit, date and version of the subtree; its table of changes lists exactly the remaining local changes, and the command given there shows exactly these changes.
+- [x] `core/asc-sources.cmake` matches the source lists in `thirdparty/asc/CMakeLists.txt`.
+- [x] `ascCommit` in `scripts/sbom-components.json` is the new upstream commit, and `scripts/create-sbom.sh --check` succeeds.
+- [x] `grep -rn` for the old ASC version outside `thirdparty/`, `build/`, `aitasks/` and the TASK-0005 record finds nothing, if the version changed.
+- [x] `scripts/build.sh` and `scripts/build.sh --release` succeed.
+- [x] `scripts/test-app.sh`, `scripts/test-sanitizers.sh`, `scripts/test-coverage.sh` and `scripts/check.sh` succeed.
+- [x] `scripts/test-ui.sh` and `scripts/test-long-game.sh` succeed.
+- [x] The game started with `scripts/run.sh` runs in full screen and in a window, switching between them works, and the Mac menu works (checked with the running game).
 - [ ] The CI run for the pushed commit succeeds (`gh run list --workflow ci.yml`).
 
 ## History

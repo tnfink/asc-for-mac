@@ -1,6 +1,6 @@
 {
   "$comment": "Components of the SBOM (doc/sbom.spdx.json) that scripts/create-sbom.sh cannot take from vcpkg. Licences are SPDX licence expressions; NOASSERTION marks a licence that is unclear. Determined in TASK-0024 and TASK-0025 from the licence files and source file headers; see doc/thirdparty.md.",
-  "ascCommit": "074a6ef90fcec61bb72cf0102c1928ca6151f38d",
+  "ascCommit": "b9558ed3d2d582a31d6c9636d0086094941b6f28",
   "vcpkgTriplet": "arm64-osx-asc",
   "vcpkgBuildHelpers": {
     "$comment": "vcpkg ports that are only used to build the libraries and are not part of the app.",

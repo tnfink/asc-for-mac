@@ -500,7 +500,7 @@ JSON
 }
 
 test_sbom_script() {
-    local repo="$TMP/sbom" sbom out
+    local repo="$TMP/sbom" sbom out asc_commit
     mkdir -p "$repo/scripts"
     cp "$REPO_DIR/scripts/create-sbom.sh" "$REPO_DIR/scripts/sbom-components.json" "$repo/scripts/"
     sbom="$repo/sbom.spdx.json"
@@ -525,7 +525,9 @@ test_sbom_script() {
         '"downloadLocation": "git+https://example.com/zlib@v1.0"'
     check_contains "the SBOM applies overrides" "$out" '"licenseDeclared": "LGPL-2.1-or-later"'
     check_contains "the SBOM lists ASC" "$out" '"name": "Advanced Strategic Command (ASC)"'
-    check_contains "the SBOM fills in the ASC commit" "$out" "asc-hq@074a6ef"
+    asc_commit="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["ascCommit"])' \
+        "$repo/scripts/sbom-components.json")"
+    check_contains "the SBOM fills in the ASC commit" "$out" "asc-hq@$asc_commit"
 
     cp "$sbom" "$repo/before.json"
     "$repo/scripts/create-sbom.sh" --installed "$repo/installed" --output "$sbom" >/dev/null

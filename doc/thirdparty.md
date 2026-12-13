@@ -17,9 +17,10 @@ in `doc/architecture.md` (sections *Integration of the 3rd party systems* and *L
 |--------------|-------|
 | Origin       | <https://github.com/ValHaris/asc-hq> (website: <https://www.asc-hq.org>) |
 | Branch       | `master` |
-| Commit       | `074a6ef90fcec61bb72cf0102c1928ca6151f38d` (2026-11-06, "Fix resource mismatch when undoing resource consumption") |
+| Commit       | `b9558ed3d2d582a31d6c9636d0086094941b6f28` (2026-12-11, "change package installation script") |
 | Version      | 2.6.99.0 (see *Version number* below) |
 | Added        | 2026-11-19, with `git subtree add` (full history, no `--squash`) |
+| Updated      | 2026-12-12, with `git subtree pull`, to get the merged pull requests of asc-for-mac (TASK-0039) |
 | License      | GNU GPL version 2 (`thirdparty/asc/COPYING`) |
 
 The subtree contains the ASC source code (`source/`), its bundled libraries (`source/libs/`),
@@ -60,17 +61,12 @@ recorder, which is not built) and the old `sdl_sound` are not part of the app.
 ### Changes inside `thirdparty/asc/`
 
 Each change is marked in the code with `asc-for-mac:` and listed here
-(`git diff ce591bce9 -- thirdparty/asc` shows all of them).
+(`git diff b9558ed3d HEAD:thirdparty/asc` shows all of them: the difference between the
+upstream commit in the table above and the subtree).
 
 | File | Change | Reason | Task |
 |------|--------|--------|------|
-| `source/loadbi3.cpp` | The in-memory table `TLIBFiles` is excluded from `#pragma pack(1)` (`#pragma pack(push, 8)` … `pop`). | The arm64 linker rejects the misaligned pointers the packing creates ("pointer not aligned"). The table is never read from or written to a file, so the change does not affect file formats. | TASK-0012 |
-| `source/ai/base.cpp` | `AI::checkKeys()` uses the pointer `pgApp` instead of `&getPGApplication()`. | `getPGApplication()` dereferences a null pointer when there is no ParaGUI application (e.g. in `unittester`); the compiler may then remove the null check, so an AI turn without UI could crash. Found by UndefinedBehaviorSanitizer. | TASK-0016 |
-| `source/astar2.h` | `hash_MapCoordinate3D` shifts as `unsigned` and converts the result back to `int`. | Left-shifting the negative coordinate -1 is undefined behavior. Found by UndefinedBehaviorSanitizer; the hash values stay the same. | TASK-0016 |
 | `source/libs/triangul/monotone.c` | `traverse_polygon()` sets the pointer `t` to `&tr[trnum]` only after checking `trnum <= 0`. | With `trnum` = -1, `&tr[trnum]` is undefined behavior (the pointer was not used in that case). Found by UndefinedBehaviorSanitizer in the sanitizer run with Xcode 27.2 (performance smoke test, map `asc014.map`); the user decided to fix it in TASK-0021. Not offered to ASC so far. | TASK-0021 |
-| `source/libs/paragui/src/core/pgapplication.cpp` | On macOS (`#ifdef __APPLE__`), `PG_Application::InitScreen` creates a resizable window of the size of the screen and puts it into macOS full screen (`toggleFullScreen:`) instead of creating an `SDL_WINDOW_FULLSCREEN_DESKTOP` window. | SDL 2 hides the menu bar of `SDL_WINDOW_FULLSCREEN_DESKTOP` windows completely, so About, Licenses… and Quit could not be reached in full screen. In macOS full screen, the menu bar appears at the top edge of the screen; ASC's scaling is unchanged (see `doc/buildAndTest.md`, *Running the game*). | TASK-0027 |
-| `source/libs/paragui/src/core/pgapplication.cpp`, `source/libs/paragui/include/pgapplication.h` | On macOS, the game window is always resizable and scaled to ASC's screen size (`SDL_RenderSetLogicalSize`), also in windowed mode; after a full-screen start it is created at 90 % of the screen before it enters full screen. `UpdateScreen` clears the letterbox bars, `eventWindow` redraws on `SDL_WINDOWEVENT_SIZE_CHANGED`, and the new `PG_Application::IsMacFullScreen()` reads whether the window is in macOS full screen (`NSWindowStyleMaskFullScreen`). | The player switches between full screen and a window at any time with the standard Mac controls (green window button, *View › Enter Full Screen*, Ctrl+Cmd+F), see `doc/buildAndTest.md`, *Running the game*. | TASK-0028 |
-| `source/paradialog.h` | On macOS, `ASC_PG_App::isFullscreen()` returns `IsMacFullScreen()` instead of the mode chosen at start. | Map scrolling at the screen edges (`MainScreenWidget::mouseScrollChecker`) follows the current mode after switching. | TASK-0028 |
 | `source/asc-mainscreen.cpp`, `source/asc-mainscreen.h` | On macOS (`#ifdef __APPLE__`), `ASC_MainScreenWidget` does not create ASC's menu bar (`Menu`), and the map starts 15 instead of 30 pixels from the top. The new static signal `ASC_MainScreenWidget::sigIdle` reports every idle call of ParaGUI (`true` from the main event loop, `false` from the loop of a modal dialog), and `standardActionsAreLocked()` tells whether ASC has locked its menu (e.g. during a replay). | The Mac menu bar replaces ASC's menu bar (TASK-0036, see `doc/architecture.md`, *UI technology*); the facade executes the actions of the Mac menu in ASC's main event loop and dims them while ASC is busy. | TASK-0036 |
 | `source/actions/actioncontainer.h` | New methods `ActionContainer::canUndo()` and `canRedo()`. | The Mac menu dims *Undo* and *Redo* when there is nothing to undo or redo. | TASK-0036 |
 
@@ -79,15 +75,13 @@ signed integer overflow wrapping around (e.g. `bestDistance_p*3` in `source/ai/s
 found by UndefinedBehaviorSanitizer). This keeps the AI's behavior identical to ASC on other
 systems without changing the code (TASK-0016).
 
-**Offered to ASC:** the changes are prepared as pull requests for ASC in
-`thirdparty/upstream-patches/` (patches relative to the root of the ASC repository, without the
-`asc-for-mac:` markers): the fixes in `source/ai/base.cpp` and `source/astar2.h` in
-`asc-0001-fix-undefined-behavior-found-by-sanitizers.patch`, the full screen of
-`pgapplication.cpp` (TASK-0027) together with switching full screen at runtime in
-`pgapplication.cpp`, `pgapplication.h` and `paradialog.h` (TASK-0028) in
-`asc-0002-macos-full-screen-with-menu-bar-and-switching.patch`, and the alignment fix in
-`source/loadbi3.cpp` (TASK-0012) in `asc-0003-arm64-alignment-of-tlibfiles.patch`. They were
-delivered as pull requests (TASK-0022, state as of 2026-12-01):
+**Offered to ASC:** the fixes in `source/ai/base.cpp` and `source/astar2.h` (TASK-0016), the
+full screen of `pgapplication.cpp` (TASK-0027) together with switching full screen at runtime in
+`pgapplication.cpp`, `pgapplication.h` and `paradialog.h` (TASK-0028), and the alignment fix in
+`source/loadbi3.cpp` (TASK-0012) were prepared as patches and delivered as pull requests
+(TASK-0022, state as of 2026-12-01). The pull requests were merged upstream; since the subtree
+update of TASK-0039 (commit `b9558ed3d`), these changes are part of ASC itself, and the local
+changes and the patches (formerly in `thirdparty/upstream-patches/`) were removed:
 
 | Patch | Pull request | State |
 |-------|--------------|-------|
