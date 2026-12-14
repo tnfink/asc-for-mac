@@ -7,7 +7,10 @@
 #   scripts/check-consistency.sh help     Show this help
 #
 # Checks (the IDs are those of the skill perform-qa-measurements):
-#   QA-2  Every scripts/*.sh has valid Bash syntax and is executable.
+#   QA-2  Every scripts/*.sh has valid Bash syntax, is executable and defines no shell function
+#         twice ("name() {", "name () {", "function name {", "function name() {" at the
+#         start of a line; awk functions with parameters do not count). The check works line
+#         by line, so a definition inside a heredoc counts as well.
 #   QA-3  scripts/tasks.sh list -deps reads every task file in aitasks/.
 #   QA-4  Every task dependency names an existing task; the dependencies contain no cycle.
 #   QA-5  Every skills/*/SKILL.md has a "name" equal to its directory and a "description",
@@ -55,15 +58,38 @@ report() {
     fi
 }
 
-# QA-2: syntax and permissions of the scripts
+# duplicate_functions FILE: prints "duplicate function NAME: FILE" for every shell function
+# that FILE defines more than once.
+duplicate_functions() {
+    awk '
+        {
+            line = $0; name = ""
+            if (match(line, /^[ \t]*function[ \t]+[A-Za-z_][A-Za-z0-9_]*[ \t]*([(][)])?[ \t]*[{]/)) {
+                sub(/^[ \t]*function[ \t]+/, "", line)
+            } else if (match(line, /^[ \t]*[A-Za-z_][A-Za-z0-9_]*[ \t]*[(][)]/)) {
+                sub(/^[ \t]*/, "", line)
+            } else {
+                next
+            }
+            match(line, /^[A-Za-z_][A-Za-z0-9_]*/)
+            name = substr(line, 1, RLENGTH)
+            if (++seen[name] == 2) print "duplicate function " name ": " FILENAME
+        }
+    ' "$1"
+}
+
+# QA-2: syntax and permissions of the scripts, no function defined twice
 check_scripts() {
-    local f out=""
+    local f out="" dup
     for f in scripts/*.sh; do
         [ -e "$f" ] || continue
         bash -n "$f" 2>/dev/null || out="$out${out:+
 }syntax error: $f"
         [ -x "$f" ] || out="$out${out:+
 }not executable: $f"
+        dup="$(duplicate_functions "$f")"
+        [ -z "$dup" ] || out="$out${out:+
+}$dup"
     done
     report QA-2 "Syntax and permissions of the scripts" "$out"
 }

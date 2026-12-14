@@ -294,6 +294,19 @@ test_check() {
     check_contains "check finds a non-executable script" "$out" "not executable: scripts/tasks.sh"
     check_contains "check finds a syntax error" "$out" "syntax error: scripts/broken.sh"
 
+    repo="$TMP/check-functions"
+    make_check_repo "$repo"
+    printf '#!/bin/sh\nfirst() {\n    :\n}\nsecond () {\n    :\n}\nawk '"'"'function f(a, b) { return a }'"'"'\n' \
+        > "$repo/scripts/fine.sh"
+    printf '#!/bin/sh\nfunction twice {\n    :\n}\n    twice() {\n    :\n}\n' > "$repo/scripts/dup.sh"
+    chmod +x "$repo/scripts/fine.sh" "$repo/scripts/dup.sh"
+    out="$("$repo/scripts/check-consistency.sh")"
+    check_fails "check fails on a function defined twice" "$repo/scripts/check-consistency.sh"
+    check_contains "check finds a function defined twice" "$out" "duplicate function twice: scripts/dup.sh"
+    check_not_contains "different functions and awk functions are no duplicates" "$out" "scripts/fine.sh"
+    rm "$repo/scripts/dup.sh"
+    check "check passes with different functions and an awk function" "$repo/scripts/check-consistency.sh"
+
     repo="$TMP/check-deps"
     make_check_repo "$repo"
     set_deps "$repo/aitasks/TASK-0002-second.md" "TASK-0001, TASK-0009"
