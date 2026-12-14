@@ -59,7 +59,7 @@ its measurements.
 ## 2. Execute
 
 - Run every `active` measurement from the repository root. Run independent measurements
-  together where possible; do not stop at the first failure.
+  together where possible (not QA-7 to QA-12, see above); do not stop at the first failure.
 - Measurements must not change the project. Run tools that can modify files (e.g. formatters)
   only in their check mode. If `git status` shows changes after the measurements that were not
   there before, report them.

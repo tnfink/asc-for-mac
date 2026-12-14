@@ -72,4 +72,5 @@ Edit the generated file:
 2. Report the task ID and file path to the user, together with a short summary of the task
    and any assumptions you made.
 
-Do not start working on the task unless the user explicitly asks for it.
+Do not start working on the task unless the user explicitly asks for it. End the report with one question: whether to commit the changes and push them to GitHub.
+Commit or push only after the user agrees.

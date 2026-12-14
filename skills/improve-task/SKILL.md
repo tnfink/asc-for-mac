@@ -101,4 +101,5 @@ Report to the user:
 - whether the task now fulfills the Definition of Ready, i.e. whether it can be implemented
   with the skill `implement-task`.
 
-Do not implement the task and do not commit changes unless the user asks for it.
+Do not implement the task. End the report with one question: whether to commit the changes and push them to GitHub.
+Commit or push only after the user agrees.

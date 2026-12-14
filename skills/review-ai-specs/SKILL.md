@@ -107,4 +107,5 @@ Report to the user:
 - proposed new tasks (e.g. for scripts),
 - the estimated effect, e.g. how much shorter `AGENTS.md` became.
 
-Do not commit changes unless the user asks for it.
+End the report with one question: whether to commit the changes and push them to GitHub.
+Commit or push only after the user agrees.

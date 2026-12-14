@@ -104,9 +104,8 @@ symbolic links on Windows).
   numbered in the order they are done. For all later tasks, the order is given by their
   dependencies, not by their numbers: if a new task has to be done before existing ones, add it
   to their dependencies instead of renumbering.
-- **Project initialization:** `scripts/init-project.sh NAME` turns a new copy of this template
-  into a new project (renames it, resets or keeps the git history). It deletes the git history by
-  default, so only run it as part of the corresponding task and after the user has confirmed.
+- **Never run `scripts/init-project.sh`:** the project is initialized (TASK-0001), and the
+  script deletes the git history.
 - Keep this file up to date when the structure or conventions of the project change.
 
 ## Development process

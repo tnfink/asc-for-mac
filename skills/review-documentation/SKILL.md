@@ -103,4 +103,5 @@ Report to the user:
 - the statements you could not verify (e.g. because a command needs credentials), so the user
   can check them.
 
-Do not commit changes unless the user asks for it.
+End the report with one question: whether to commit the changes and push them to GitHub.
+Commit or push only after the user agrees.
