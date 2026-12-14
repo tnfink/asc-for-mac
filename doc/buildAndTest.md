@@ -654,7 +654,7 @@ to a local run). It only calls the scripts, in this order:
 3. restores vcpkg's binary cache (see below),
 4. `scripts/build-core.sh` (in a step of its own, so that the output of vcpkg, CMake and make
    is shown completely in the log), `scripts/build.sh`, `scripts/test-app.sh`, `scripts/check.sh`, `scripts/test.sh`,
-   `scripts/test-sanitizers.sh` and `scripts/test-coverage.sh` (against the committed
+   `scripts/check-consistency.sh`, `scripts/test-sanitizers.sh` and `scripts/test-coverage.sh` (against the committed
    `scripts/coverage-baseline.txt`). After a failed step, the later checks still run (only
    the automated tests need the build to have succeeded), so one run shows all findings,
 5. saves vcpkg's binary cache.

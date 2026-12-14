@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0042 |
 | **Short description** | Run the consistency check on CI |
-| **Status**        | open <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | none |
 | **Dependencies**  | TASK-0040 |
 
@@ -45,3 +45,4 @@ Out of scope: changes to `scripts/check-consistency.sh` itself and other changes
 | Timestamp                | Status | Comment       |
 |--------------------------|--------|---------------|
 | 2026-12-14T10:07+0100 | open   | Task created  |
+| 2026-12-14T10:13+0100 | in-work | Implementation started |
