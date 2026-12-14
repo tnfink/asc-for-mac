@@ -18,7 +18,7 @@ this project.
 | AI task (AI issue)    | A task for the AICA, stored as a file in `aitasks/`                                      |
 | HP issue              | A task for human persons (HP), e.g. a user story or requirement in a tracker like Jira   |
 | PO                    | Product owner, who selects the requirements to implement                                 |
-| AI docs               | Documentation for the AICA: the skills in `skills/` and `AGENTS.md` / `CLAUDE.md`        |
+| AI docs               | Documentation that controls the AICA: `AGENTS.md` / `CLAUDE.md`, the skills in `skills/` and the rules they refer to, e.g. the Definitions of Ready and Done |
 
 ## Prerequisites
 
@@ -41,13 +41,13 @@ and not deleted.
 **In this project:**
 
 - Each AI task is a Markdown file in `aitasks/`, named `TASK-<NNNN>-<short-name>.md`.
-- Task numbers never change. The order of the tasks is defined by their dependencies; only the
-  initial setup tasks (TASK-0001 to TASK-0007) are also numbered in their order.
+- Task IDs never change. Only the setup tasks are numbered in the order they are done; for all
+  later tasks, the order is given by their dependencies.
 - A task contains: ID, short description, status, optional external link, dependencies,
   motivation, task description, acceptance criteria and a history of all status changes.
 - The status is one of `open`, `in-work`, `waiting`, `done` and `aborted`.
-- Tasks are created and listed with `scripts/tasks.sh` (`scripts/tasks.sh help` shows all
-  commands). The task template is defined in that script.
+- Tasks are created and listed, and their status is changed, with `scripts/tasks.sh`
+  (`scripts/tasks.sh help` shows all commands). The task template is defined in that script.
 
 ### Human task management (HP issue tracker)
 
@@ -68,9 +68,12 @@ a successful build, a passing test suite and met static quality metrics.
 
 | Skill            | Purpose                                                                                       | Status in this project |
 |------------------|-----------------------------------------------------------------------------------------------|------------------------|
-| `add-task`       | Creates a new AI task from the information and wishes of a human. The AICA can add project-specific guidelines to the task automatically. | available (`skills/add-task/`) |
+| `add-task`       | Creates a new AI task from the information and wishes of a human. The skill itself can be adapted to the project, e.g. by the AICA in a discussion with the developer, so that it adds project-specific guidelines to every new task automatically. | available (`skills/add-task/`) |
 | `improve-task`   | Improves an existing AI task based on the current state of the project and the AICA's knowledge, so that it is functionally complete, technically feasible and unambiguous. It checks whether the task is still valid, updates it if not, and looks for other errors and possible improvements. | available (`skills/improve-task/`) |
 | `implement-task` | Implements an AI task. Before starting, it checks the task against the Definition of Ready (`doc/aiTaskDefinitionOfReady.md`). After a successful implementation, it checks the acceptance criteria and the Definition of Done (`doc/aiTaskDefinitionOfDone.md`) and marks the task as `done`, documenting the completion of the work step. | available (`skills/implement-task/`) |
+| `review-documentation` | Reviews all documents in `doc/` for consistency with each other and with the rest of the project, and for correctness against the actual state of the project. It fixes clear errors and asks the user about everything else. Used in the regular maintenance. | available (`skills/review-documentation/`) |
+| `review-ai-specs` | Reviews the AI docs (`AGENTS.md`, `CLAUDE.md`, the skills and the other documents that control the AI) for improvements in speed, efficiency and correctness. It fixes clear errors and proposes all changes of the AI's behavior to the user. Used in the regular maintenance. | available (`skills/review-ai-specs/`) |
+| `perform-qa-measurements` | Executes all QA measurements of the project and reports the results. It runs the checks of the template (script tests, task files, skills, links, `scripts/check-consistency.sh`) and the QA measures decided in `doc/qameasures.md` (adapted in TASK-0040). Used in the regular maintenance. | available (`skills/perform-qa-measurements/`) |
 
 Skills are stored in `skills/`; `.claude/skills` links to it, so Claude Code registers them
 natively.
@@ -84,16 +87,26 @@ If individual documents become too large, they should be split into smaller piec
 knowledge. This wiki principle makes it easier for both humans and the AICA to find relevant
 information quickly and to reuse it selectively.
 
-**In this project:** all documentation is stored in `doc/`, e.g.:
+**In this project:** all documentation is stored in `doc/`:
 
+- `doc/swDevelopmentProcess.md`: this description of the development process
 - `doc/developerInfrastructure.md`: the tools installed on every developer's computer
-- `doc/architecture.md`: the software architecture and its rationale
-- `doc/buildAndTest.md`: the commands to build, test, check and run the application
-- `doc/qualityobjectives.md`: the quality objectives based on ISO/IEC 25010
-- `doc/context.md`: the context and constraints of the application
-- `doc/qameasures.md`: the automated QA measures derived from the quality objectives
 - `doc/aiTaskDefinitionOfReady.md` / `doc/aiTaskDefinitionOfDone.md`: the criteria a task must
   meet before work starts and before it is done
+- `doc/qualityobjectives.md`: the quality objectives based on ISO/IEC 25010 (created by
+  TASK-0003)
+- `doc/context.md`: the context and constraints of the application (created by TASK-0004)
+- `doc/architecture.md`: the software architecture and its rationale (created by TASK-0005)
+- `doc/buildAndTest.md`: the commands to build, test, check and run the application (created
+  by TASK-0006)
+- `doc/qameasures.md`: the automated QA measures derived from the quality objectives (created
+  by TASK-0007)
+- `doc/thirdparty.md`: the 3rd party artifacts (the ASC subtree, ASC's music, the libraries),
+  the changes inside `thirdparty/asc/` and the licence analysis (created by TASK-0008)
+- `doc/sbom.spdx.json`: the SBOM of the whole application in SPDX 2.3 JSON, generated by
+  `scripts/create-sbom.sh` (TASK-0024)
+- `doc/images/`: the images used in the documentation, e.g. the screenshots in `README.md`
+  (TASK-0034)
 
 The game and how to install and start it are described in the central `README.md`.
 
@@ -111,8 +124,6 @@ assistants. `CLAUDE.md` imports it, so Claude Code loads the same information.
 The diagram shows the development process from the perspective of the developer working with
 the AICA. It consists of two independent flows: the implementation of a requirement, and
 the regular maintenance of the documentation, the AI docs and the code quality.
-
-The original BPMN model is stored in `doc/swdevproc.bpmn`.
 
 ```mermaid
 flowchart TD
@@ -147,9 +158,9 @@ flowchart TD
     subgraph MAINT["Regular maintenance"]
         timer(["Periodically"])
         fork{"+"}
-        reviewDocs["Review the technical<br/>project documentation"]
-        optimizeAiDocs["Optimize the AI docs<br/>(skills and AGENTS.md)"]
-        codeQa["Perform QA measures<br/>on the code"]
+        reviewDocs["Review the technical<br/>project documentation<br/>(review-documentation)"]
+        optimizeAiDocs["Optimize the AI docs<br/>(review-ai-specs)"]
+        codeQa["Perform QA measures<br/>on the code<br/>(perform-qa-measurements)"]
         join{"+"}
         maintDone(("End"))
     end
@@ -195,8 +206,11 @@ selected and implemented in a later iteration of the loop.
 Independently of individual requirements, the developer regularly performs three activities in
 parallel:
 
-- Review the technical project documentation in `doc/`.
-- Optimize the AI docs: the skills in `skills/` and `AGENTS.md`.
-- Perform quality assurance measures on the code.
+- Review the technical project documentation in `doc/` for consistency and correctness, with
+  the skill `review-documentation`.
+- Optimize the AI docs (the skills in `skills/`, `AGENTS.md` and the other documents that
+  control the AI) for speed, efficiency and correctness, with the skill `review-ai-specs`.
+- Perform the quality assurance measures on the code, with the skill
+  `perform-qa-measurements`.
 
 This keeps the foundations the AICA works with up to date and reliable.

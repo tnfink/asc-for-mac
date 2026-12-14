@@ -27,6 +27,8 @@ and the libraries from vcpkg; then Xcode builds the Swift app.
 | Start the app (the game) | `scripts/run.sh` (`--build` builds it first) |
 | Start the app without the game | `build/xcode/Build/Products/Debug/ASCforMac.app/Contents/MacOS/ASCforMac --no-game` |
 | Run the tests of the scripts in `scripts/` | `scripts/test.sh` |
+| Check the consistency of scripts, tasks, skills and Markdown links | `scripts/check-consistency.sh` (`help` describes the checks) |
+| Run all QA measurements and report the results | skill `perform-qa-measurements` |
 | See the results of the continuous integration | `gh run list --workflow ci.yml` (see *Continuous integration*) |
 | Render the app icon as `.icns` (used for the `.dmg` volume icon) | `scripts/create-icns.sh app/ASCforMac/AppIcon.icon OUTPUT.icns` |
 
