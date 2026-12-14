@@ -181,7 +181,7 @@ SwiftUI GUI layer.
 - Full screen is macOS's own full screen, so the menu bar appears at the top edge of the
   screen. SDL 2 hides the menu bar of its `SDL_WINDOW_FULLSCREEN_DESKTOP` windows completely,
   so ParaGUI's `PG_Application::InitScreen` creates a resizable window on macOS and puts it
-  into macOS full screen (a marked change in `thirdparty/asc/`, also proposed to ASC; user
+  into macOS full screen (a change in ParaGUI in `thirdparty/asc/`, proposed to ASC; user
   decision; merged into ASC, part of the subtree since TASK-0039). The alternatives were a patch of SDL (vcpkg overlay port) and replacing SDL's
   behaviour at runtime from Swift; setting the app's presentation options from Swift was tried
   and has no effect against SDL.
@@ -194,8 +194,8 @@ any time with the standard Mac controls (green window button, *View › Enter Fu
 Ctrl+Cmd+F). ASC's screen size stays as chosen at start; on macOS, the game window is always a
 resizable window scaled to it (`SDL_RenderSetLogicalSize`), and switching is macOS's own full
 screen. ASC's full-screen dependent behaviour (map scrolling at the screen edges) follows the
-current mode (small marked changes in ParaGUI and `source/paradialog.h`; user decision;
-merged into ASC, part of the subtree since TASK-0039). The
+current mode (small changes in ParaGUI and `source/paradialog.h`; user decision; merged into
+ASC, part of the subtree since TASK-0039). The
 alternatives were adding only the menu item in the app (switching then works only after a
 full-screen start, and edge scrolling keeps the start mode) and re-creating ASC's screen at the
 new size on each switch (sharper, but large changes to ASC's layout code).
@@ -224,7 +224,7 @@ decision that the in-game UI stays unchanged. Details are in `doc/buildAndTest.m
   dialog is open), while no game is loaded, and *Undo*/*Redo* without a step to undo or redo.
 - **Execution:** the facade queues the action, and ASC executes it at the next idle call of its
   main event loop, not from the AppKit callback (which runs inside ASC's event handling).
-- **Changes in `thirdparty/asc/`** (marked, macOS only, see `doc/thirdparty.md`): ASC does not
+- **Changes in `thirdparty/asc/`** (marked; those in `asc-mainscreen` only on macOS, see `doc/thirdparty.md`): ASC does not
   create its menu bar and moves the map up; it reports idle calls of its event loops
   (`ASC_MainScreenWidget::sigIdle`) and whether its menu is locked; `ActionContainer` tells
   whether undo and redo are possible.
@@ -261,7 +261,7 @@ app bundle is never written to, as code signing requires.
 
 **Decision:**
 
-- **Libraries** (SDL2, SDL2_image, SDL2_mixer, Lua 5.1, libsigc++ 2, FreeType, Boost, Expat,
+- **Libraries** (SDL2, SDL2_image, SDL2_mixer, Lua, libsigc++ 2, FreeType, Boost, Expat,
   bzip2, libpng, PhysFS, fmt) are provided by the package manager **vcpkg** at build time, in
   versions pinned by the vcpkg baseline, built as static libraries for arm64 and macOS 27.
   vcpkg is fetched by the build as a git repository. The library sources are not copied into

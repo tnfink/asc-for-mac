@@ -52,10 +52,12 @@ scripts pass `-skipPackagePluginValidation` instead.
     The build phase "Copy ASC game data" copies `main.ascdat`, `asc2_dlg.zip` and `pbp.ascdat`
     from `$(ASC_CORE_BUILD_DIR)/game-data/` into `Contents/Resources`; the build phase "Copy
     licence information" copies `$(ASC_CORE_BUILD_DIR)/licenses/Licenses.json` there (see
-    *Licence information*). The build phase "Resources" compiles the app icon (see *App icon*).
+    *Licence information*). The build phase "Resources" compiles the app icon (see *App icon*)
+    and copies `en.lproj/InfoPlist.strings` (see *Menus*, title of the app menu).
     Debug builds are signed ad hoc ("Sign to Run Locally"); Release
     builds are signed with the Developer ID and the hardened runtime (see *Release package*).
   - `ASCforMacTests`: Swift Testing tests (`app/ASCforMacTests/`), hosted in the app.
+  - `ASCforMacUITests`: XCTest UI test (`app/ASCforMacUITests/`), see *UI test*.
 - **Result:** `build/xcode/Build/Products/Debug/ASCforMac.app` (Release: `.../Release/`).
 
 ## App icon
@@ -261,7 +263,8 @@ screen as to its left edge.
   bar is built in `app/ASCforMac/MainMenu.swift`.
 - **Title of the app menu** (TASK-0037): macOS takes it from `CFBundleName`, not from the title
   of the `NSMenu`. Xcode sets `CFBundleName` in the generated `Info.plist` to the product name
-  `ASCforMac` and has no build setting for it (a partial `Info.plist` with `CFBundleName` was
+  `ASCforMac` and has no build setting for it (`INFOPLIST_KEY_CFBundleDisplayName` sets only the
+  name in the Finder and the Dock, already "ASC for Mac") (a partial `Info.plist` with `CFBundleName` was
   tried and is overwritten). The localized `app/ASCforMac/en.lproj/InfoPlist.strings` therefore
   sets `CFBundleName` to "ASC for Mac"; macOS uses it in every system language, since `en` is the
   app's only localization. The bundle and the executable keep the name `ASCforMac`, so the
@@ -444,14 +447,18 @@ prints the result ("Long-game test: …" in the output).
 
 `scripts/test-ui.sh` runs the UI test target `ASCforMacUITests` (`app/ASCforMacUITests/`,
 XCTest UI testing) with its own scheme `ASCforMacUITests` (QA measure S6). It starts the app
-with `--no-game` and checks that the app menu has the title "ASC for Mac" and the items About and Quit, that About opens a window
-showing the ASC core version and the app version with its build number, that "Licenses…" opens the licence window, which lists ASC with
-its licence, that the menus with ASC's actions are in the menu bar and their items are dimmed
-without the game, and that Cmd+Q ends the app. Quitting while the game runs (the
+with `--no-game` and checks that the app menu has the title "ASC for Mac" and the items About
+and Quit, that About opens a window showing the app icon, the ASC core version and the app
+version with its build number, that "Licenses…" opens the licence window, which lists ASC with
+its licence, that the View menu has the full-screen item, that the menus with ASC's actions are
+in the menu bar and their items are dimmed without the game, and that Cmd+Q ends the app. With
+`--no-game --show-agreement` it checks the agreement of the first start: Show Licence opens the
+GPL, Decline and closing the window end the app, Accept closes the agreement and keeps the app
+running. Quitting while the game runs (the
 question "Quit anyway?") and the menus while the game runs (actions, dimmed items, shortcuts)
 are checked manually.
 
-- The UI test takes over mouse and keyboard while it runs (about half a minute); do not use the
+- The UI test takes over mouse and keyboard while it runs (about one and a half minutes); do not use the
   computer meanwhile. Therefore it is not part of `scripts/test-app.sh`,
   `scripts/test-sanitizers.sh` or `scripts/test-coverage.sh`, which use the scheme `ASCforMac`.
 - macOS asks once for the permission for UI automation, see
@@ -656,7 +663,8 @@ runner `xcode-27` (macOS 27 on Apple Silicon, 3 CPU cores, 7 GB memory), with Xc
 `DEVELOPER_DIR` (the same Xcode as on the developers' Macs, so that the coverage is identical
 to a local run). It only calls the scripts, in this order:
 
-1. shows `sw_vers`, `uname -m` and `xcodebuild -version`,
+1. shows `sw_vers`, `uname -m`, `xcodebuild -version`, the number of CPU cores, the memory and
+   the free disk space,
 2. installs Homebrew's `llvm` package for clang-tidy,
 3. restores vcpkg's binary cache (see below),
 4. `scripts/build-core.sh` (in a step of its own, so that the output of vcpkg, CMake and make

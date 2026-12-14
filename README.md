@@ -21,7 +21,7 @@ factories, research new technologies and manage your resources, one turn at a ti
   ASC on Windows and Linux (website: <https://www.asc-hq.org>).
 - **A real Mac app**: the game's menus in the Mac menu bar, with the usual shortcuts such as
   *Cmd+S* to save, full screen or a window (switch with *Ctrl+Cmd+F*), a
-  signed and notarized download from Apple, free and open source under the GPL.
+  download signed by the developer and notarized by Apple, free and open source under the GPL.
 
 ## Install and start
 

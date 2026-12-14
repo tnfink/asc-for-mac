@@ -46,7 +46,8 @@ Put every file into the directory for its kind:
 ## Available tools
 
 Use only the tools listed in [`doc/developerInfrastructure.md`](doc/developerInfrastructure.md)
-(Bash 3.2, Python 3, Git, Xcode, CMake and clang-tidy from Homebrew's `llvm`; vcpkg, its
+(Bash 3.2, Python 3, Git, Xcode, CMake, Homebrew with clang-tidy from its `llvm` package and
+the GitHub CLI `gh`; vcpkg, its
 libraries and the SwiftLint plugin are loaded by the build); add a tool there before you use it
 in scripts or instructions.
 

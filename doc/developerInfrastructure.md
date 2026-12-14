@@ -15,6 +15,7 @@ is needed, add it to this document first, so the whole team installs it.
 | Git    | 2.20            | Version control; used by `scripts/init-project.sh`         | `git --version`     |
 | Xcode  | 27.0            | Apple Clang, macOS SDK and `make` for building the app (macOS 27, Apple Silicon) | `xcodebuild -version` |
 | CMake  | 3.25            | Build of the ASC core (`scripts/build-core.sh`)            | `cmake --version`   |
+| Homebrew | 4.0 | Package manager for macOS; installs `llvm` (clang-tidy), used by `scripts/check.sh` (`brew --prefix llvm`) and the CI | `brew --version` |
 | clang-tidy | 23 (Homebrew `llvm`) | Static check of the facade (`scripts/check.sh`) | `"$(brew --prefix llvm)/bin/clang-tidy" --version` |
 | GitHub CLI (`gh`) | 2.0 | Reading the results of the CI and the state of pull requests; publishing releases on GitHub (see `doc/buildAndTest.md`) | `gh --version` |
 
@@ -64,8 +65,9 @@ git config --global user.email "you@example.com"
   and `vtool`, and the tools for signing and notarizing a release (`scripts/create-dmg.sh`):
   `xcrun notarytool` and `xcrun stapler`, and Icon Composer with its command line tool `ictool`
   (`"$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"`) for
-  the app icon (`scripts/create-icns.sh`). `codesign`, `diskutil`, `spctl`, `xattr` and `PlistBuddy`
-  (`/usr/libexec/PlistBuddy`) are part of macOS.
+  the app icon (`scripts/create-icns.sh`), and `xcrun llvm-cov` for the code coverage
+  (`scripts/test-coverage.sh`). `codesign`, `diskutil`, `ditto`, `spctl`, `tar`, `xattr` and
+  `PlistBuddy` (`/usr/libexec/PlistBuddy`) are part of macOS.
 - **Permission for UI automation:** the UI test (`scripts/test-ui.sh`, see
   `doc/buildAndTest.md`) controls the app with mouse and keyboard. When it runs for the first
   time, macOS asks to allow the UI automation; approve it manually in the dialog. Afterwards
@@ -83,6 +85,10 @@ git config --global user.email "you@example.com"
   with `gh auth login` (as the GitHub account that may publish to
   <https://github.com/tnfink/asc-for-mac>); the login is stored in the macOS keychain, never in
   the repository. AI agents do not handle the login.
+
+### Homebrew
+
+- **macOS:** install as described on <https://brew.sh>.
 
 ### clang-tidy
 

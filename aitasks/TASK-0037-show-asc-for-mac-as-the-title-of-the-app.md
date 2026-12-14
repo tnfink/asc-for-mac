@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0037 |
 | **Short description** | Show ASC for Mac as the title of the app menu |
-| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | done <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | none |
 | **Dependencies**  | none |
 
@@ -47,9 +47,9 @@ Change the title of the app menu, so that it shows "ASC for Mac" instead of "ASC
       documentation explains how the title is set otherwise.
 - [x] The UI test (`app/ASCforMacUITests/MenuBarUITests.swift`) checks that the title of the app
       menu is "ASC for Mac".
-- [ ] All scripts, tests and the CI still work with the change (`scripts/test-app.sh`,
+- [x] All scripts, tests and the CI still work with the change (`scripts/test-app.sh`,
       `scripts/test-ui.sh`, `scripts/test.sh`, `scripts/check.sh` pass, and the CI run for the
-      pushed commit succeeds).
+      pushed commit succeeds). CI run 49263205648 for `5234b6f4e`: success.
 
 ## History
 
@@ -64,3 +64,4 @@ Change the title of the app menu, so that it shows "ASC for Mac" instead of "ASC
 |--------------------------|--------|---------------|
 | 2026-12-11T16:21+0100 | open   | Task created  |
 | 2026-12-14T10:50+0100 | in-work | Implementation started |
+| 2026-12-14T11:38+0100 | done | All acceptance criteria and the Definition of Done are fulfilled |

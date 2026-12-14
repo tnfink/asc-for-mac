@@ -78,7 +78,8 @@ TASK-0009, which records the resulting QA measures in this document.
 - **CI** (user): an automatic run for every push is done by a CI later, instead of a local git
   hook (S4). In the review of TASK-0021 the user decided: GitHub Actions on the hosted runner
   `xcode-27`; on every push the build, the automated tests, the static check, the script
-  tests, the sanitizer run (S2) and the coverage run (S7), not the UI test (S6), the long-game
+  tests, the sanitizer run (S2) and the coverage run (S7) (since TASK-0042 also the consistency
+  check `scripts/check-consistency.sh`), not the UI test (S6), the long-game
   test (S3) or the release steps; the performance smoke test (S5) runs without checking its
   time limits, so that the coverage check works on CI with the same baseline.
 
