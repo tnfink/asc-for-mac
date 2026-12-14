@@ -202,8 +202,9 @@ Releases page as source code location (`scripts/licenses.json`).
   - *Solution:* on macOS, `PG_Application::InitScreen` creates a normal resizable window and
     puts it into macOS full screen, as the green window button does (`toggleFullScreen:`
     through the Objective-C runtime). SDL leaves the menu bar alone for such windows. ASC's
-    logical screen size and scaling are unchanged. This is a marked change in
-    `thirdparty/asc/` (see `doc/thirdparty.md`), offered to ASC as a pull request.
+    logical screen size and scaling are unchanged. The change was made in `thirdparty/asc/`
+    and merged into ASC (pull request #9); since TASK-0039 it is part of ASC's code in the
+    subtree (see `doc/thirdparty.md`).
 - **Switching full screen at runtime** (TASK-0028): the green window button, the menu
   *View › Enter Full Screen* / *Exit Full Screen* and Ctrl+Cmd+F switch the game between full
   screen and a window while it runs, after a full-screen start and after a windowed start. ASC's

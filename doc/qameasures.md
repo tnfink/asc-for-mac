@@ -56,7 +56,8 @@ TASK-0009, which records the resulting QA measures in this document.
   errors and three cases of undefined behavior in the ASC core; the user decided to fix two of
   them in `thirdparty/asc/`, to compile the core with `-fwrapv` for the third (signed overflow
   the AI relies on), and to offer the fixes to ASC as a pull request (TASK-0022:
-  <https://github.com/ValHaris/asc-hq/pull/8>). See
+  <https://github.com/ValHaris/asc-hq/pull/8>, merged on 2026-12-11; since TASK-0039 the fixes
+  are part of ASC in the subtree). See
   `doc/thirdparty.md`. With Xcode 27.2 (TASK-0021), the sanitizer run found a further case in
   `source/libs/triangul/monotone.c`; the user decided to fix it in `thirdparty/asc/` as well.
 - **S3** — *proposed by the AI, accepted by the user:* the user named a crash after a long game

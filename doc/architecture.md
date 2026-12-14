@@ -181,8 +181,8 @@ SwiftUI GUI layer.
 - Full screen is macOS's own full screen, so the menu bar appears at the top edge of the
   screen. SDL 2 hides the menu bar of its `SDL_WINDOW_FULLSCREEN_DESKTOP` windows completely,
   so ParaGUI's `PG_Application::InitScreen` creates a resizable window on macOS and puts it
-  into macOS full screen (a marked change in `thirdparty/asc/`, also offered to ASC; user
-  decision). The alternatives were a patch of SDL (vcpkg overlay port) and replacing SDL's
+  into macOS full screen (a marked change in `thirdparty/asc/`, also proposed to ASC; user
+  decision; merged into ASC, part of the subtree since TASK-0039). The alternatives were a patch of SDL (vcpkg overlay port) and replacing SDL's
   behaviour at runtime from Swift; setting the app's presentation options from Swift was tried
   and has no effect against SDL.
 - ASC's map scrolling at the screen edges stays unchanged in full screen, also at the top edge,
@@ -194,7 +194,8 @@ any time with the standard Mac controls (green window button, *View › Enter Fu
 Ctrl+Cmd+F). ASC's screen size stays as chosen at start; on macOS, the game window is always a
 resizable window scaled to it (`SDL_RenderSetLogicalSize`), and switching is macOS's own full
 screen. ASC's full-screen dependent behaviour (map scrolling at the screen edges) follows the
-current mode (small marked changes in ParaGUI and `source/paradialog.h`; user decision). The
+current mode (small marked changes in ParaGUI and `source/paradialog.h`; user decision;
+merged into ASC, part of the subtree since TASK-0039). The
 alternatives were adding only the menu item in the app (switching then works only after a
 full-screen start, and edge scrolling keeps the start mode) and re-creating ASC's screen at the
 new size on each switch (sharper, but large changes to ASC's layout code).

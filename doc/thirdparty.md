@@ -79,15 +79,15 @@ systems without changing the code (TASK-0016).
 full screen of `pgapplication.cpp` (TASK-0027) together with switching full screen at runtime in
 `pgapplication.cpp`, `pgapplication.h` and `paradialog.h` (TASK-0028), and the alignment fix in
 `source/loadbi3.cpp` (TASK-0012) were prepared as patches and delivered as pull requests
-(TASK-0022, state as of 2026-12-01). The pull requests were merged upstream; since the subtree
+(TASK-0022, state as of 2026-12-13). The pull requests were merged upstream; since the subtree
 update of TASK-0039 (commit `b9558ed3d`), these changes are part of ASC itself, and the local
 changes and the patches (formerly in `thirdparty/upstream-patches/`) were removed:
 
 | Patch | Pull request | State |
 |-------|--------------|-------|
-| `asc-0001-fix-undefined-behavior-found-by-sanitizers.patch` | <https://github.com/ValHaris/asc-hq/pull/8> | open |
-| `asc-0002-macos-full-screen-with-menu-bar-and-switching.patch` | <https://github.com/ValHaris/asc-hq/pull/9> | open |
-| `asc-0003-arm64-alignment-of-tlibfiles.patch` | <https://github.com/ValHaris/asc-hq/pull/10> | open |
+| `asc-0001-fix-undefined-behavior-found-by-sanitizers.patch` | <https://github.com/ValHaris/asc-hq/pull/8> | merged on 2026-12-11 |
+| `asc-0002-macos-full-screen-with-menu-bar-and-switching.patch` | <https://github.com/ValHaris/asc-hq/pull/9> | merged on 2026-12-11 |
+| `asc-0003-arm64-alignment-of-tlibfiles.patch` | <https://github.com/ValHaris/asc-hq/pull/10> | merged on 2026-12-11 |
 
 The changes for the Mac menu bar (TASK-0036) are specific to asc-for-mac and not offered to ASC.
 
