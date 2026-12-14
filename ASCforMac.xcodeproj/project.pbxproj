@@ -7,6 +7,7 @@
 	objects = {
 
 		C7A1E3F5B9D2460813ACE001 /* bf:app:AppIcon.icon */ = {isa = PBXBuildFile; fileRef = C7A1E3F5B9D2460813ACE002 /* AppIcon.icon */; };
+		F1A2B3C4D5E6F7A8B9C0D101 /* bf:app:InfoPlist.strings */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7A8B9C0D102 /* InfoPlist.strings */; };
 		4F7A4FF7336E0E34B8A125EA /* bf:app:AboutView.swift */ = {isa = PBXBuildFile; fileRef = 4753E930128E3FD9D7D876B9 /* AboutView.swift */; };
 		F6E9625240A700749F2FE8AD /* bf:app:AppDelegate.swift */ = {isa = PBXBuildFile; fileRef = 547EC55882123C0A92D9AE52 /* AppDelegate.swift */; };
 		833D8F15214E291C512E6C46 /* bf:app:AppInfo.swift */ = {isa = PBXBuildFile; fileRef = 5AEE2F70CF6940765D1D25FC /* AppInfo.swift */; };
@@ -233,6 +234,10 @@
 		A1C3E5F70B2D4F6081A3C507 /* cip:uitest-app */ = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = F818D004285DD7DD31835979; remoteInfo = ASCforMac; };
 		0C45207F04D05A1C10C33949 /* cip:core */ = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = 185F21AD34FD76D9B458CA15; remoteInfo = AscCore; };
 		C7A1E3F5B9D2460813ACE002 /* fr:app:AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F7A8B9C0D103 /* fr:app:en.lproj/InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F7A8B9C0D102 /* vg:app:InfoPlist.strings */ = {isa = PBXVariantGroup; children = (
+				F1A2B3C4D5E6F7A8B9C0D103,
+			); name = InfoPlist.strings; sourceTree = "<group>"; };
 		4753E930128E3FD9D7D876B9 /* fr:app:AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		547EC55882123C0A92D9AE52 /* fr:app:AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5AEE2F70CF6940765D1D25FC /* fr:app:AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
@@ -270,6 +275,7 @@
 				E5A7C9B1D3F5A7C9B1D3E502,
 				E5A7C9B1D3F5A7C9B1D3E504,
 				C7A1E3F5B9D2460813ACE002,
+				F1A2B3C4D5E6F7A8B9C0D102,
 			); path = app/ASCforMac; sourceTree = "<group>"; name = ASCforMac; };
 		37B48C7397C019113ACBDAAF /* g:facade */ = {isa = PBXGroup; children = (
 				031E3E9DD72ACC8181080420,
@@ -306,6 +312,7 @@
 			); runOnlyForDeploymentPostprocessing = 0; };
 		C7A1E3F5B9D2460813ACE003 /* ph:app:res */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
 				C7A1E3F5B9D2460813ACE001,
+				F1A2B3C4D5E6F7A8B9C0D101,
 			); runOnlyForDeploymentPostprocessing = 0; };
 		8176D7678BAE4C46845358D3 /* ph:app:src */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				212E8AA70A6D638B51CC2734,

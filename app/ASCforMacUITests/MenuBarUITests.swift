@@ -37,6 +37,16 @@ final class MenuBarUITests: XCTestCase {
         app.terminate()
     }
 
+    /// macOS takes the title of the app menu from CFBundleName, which en.lproj/InfoPlist.strings
+    /// sets to the app's name (TASK-0037); the product name is ASCforMac.
+    func testAppMenuHasTheAppNameAsTitle() {
+        let app = launchApp()
+        let appMenu = app.menuBars.menuBarItems.element(boundBy: 1)
+        XCTAssertTrue(appMenu.waitForExistence(timeout: 5))
+        XCTAssertEqual(appMenu.title, appName)
+        app.terminate()
+    }
+
     func testAboutWindowShowsTheAscCoreVersion() throws {
         let app = launchApp()
         openAppMenu(of: app)

@@ -1,0 +1,7 @@
+/*
+  Localized keys of the app's Info.plist. CFBundleName is the title of the app menu in the Mac
+  menu bar. Xcode sets CFBundleName in the generated Info.plist to the product name ASCforMac and
+  has no build setting to change it without renaming the app; macOS uses this localized value
+  instead (TASK-0037).
+*/
+"CFBundleName" = "ASC for Mac";

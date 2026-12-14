@@ -259,6 +259,13 @@ screen as to its left edge.
   Screen), *Action*, *Info*, *Message*, *Tools*, *Debug* (only in Debug builds, `#if DEBUG`) and
   *Help*. The menus with ASC's actions are defined in `app/ASCforMac/AscMenus.swift`, the menu
   bar is built in `app/ASCforMac/MainMenu.swift`.
+- **Title of the app menu** (TASK-0037): macOS takes it from `CFBundleName`, not from the title
+  of the `NSMenu`. Xcode sets `CFBundleName` in the generated `Info.plist` to the product name
+  `ASCforMac` and has no build setting for it (a partial `Info.plist` with `CFBundleName` was
+  tried and is overwritten). The localized `app/ASCforMac/en.lproj/InfoPlist.strings` therefore
+  sets `CFBundleName` to "ASC for Mac"; macOS uses it in every system language, since `en` is the
+  app's only localization. The bundle and the executable keep the name `ASCforMac`, so the
+  scripts and the CI are unaffected.
 - **Actions:** a menu item calls the facade function `requestUserAction` with the name of ASC's
   user action (enum `tuseractions` in `thirdparty/asc/source/sg.h`, e.g. `ua_savegame`). The
   facade queues it, and ASC executes it (`executeUserAction`) at the next idle call of its main
@@ -437,7 +444,7 @@ prints the result ("Long-game test: …" in the output).
 
 `scripts/test-ui.sh` runs the UI test target `ASCforMacUITests` (`app/ASCforMacUITests/`,
 XCTest UI testing) with its own scheme `ASCforMacUITests` (QA measure S6). It starts the app
-with `--no-game` and checks that the app menu has About and Quit, that About opens a window
+with `--no-game` and checks that the app menu has the title "ASC for Mac" and the items About and Quit, that About opens a window
 showing the ASC core version and the app version with its build number, that "Licenses…" opens the licence window, which lists ASC with
 its licence, that the menus with ASC's actions are in the menu bar and their items are dimmed
 without the game, and that Cmd+Q ends the app. Quitting while the game runs (the

@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0037 |
 | **Short description** | Show ASC for Mac as the title of the app menu |
-| **Status**        | open <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | none |
 | **Dependencies**  | none |
 
@@ -17,14 +17,20 @@ to be replaced, so that the menu bar shows the app's real name like every other 
 
 ## Task description
 
-Replace the title in the app menu: it shows "ASC for Mac" instead of "ASCforMac".
+Change the title of the app menu, so that it shows "ASC for Mac" instead of "ASCforMac".
 
 - **Cause (found in TASK-0036):** macOS shows the bundle name (`CFBundleName`) as the title of
   the app menu. Xcode generates `Info.plist` (`GENERATE_INFOPLIST_FILE = YES` in
-  `ASCforMac.xcodeproj`); `CFBundleName` comes from `PRODUCT_NAME = ASCforMac`, while
-  `CFBundleDisplayName` is already "ASC for Mac" (`INFOPLIST_KEY_CFBundleDisplayName`). The menu
-  itself is built in `app/ASCforMac/MainMenu.swift` with the title `AppInfo.name`
-  ("ASC for Mac"), which macOS does not use for the menu bar.
+  `ASCforMac.xcodeproj`); `CFBundleName` comes from `PRODUCT_NAME = "$(TARGET_NAME)"`, i.e.
+  `ASCforMac`, while `CFBundleDisplayName` is already "ASC for Mac"
+  (`INFOPLIST_KEY_CFBundleDisplayName`). Checked on 2026-12-14 in the built
+  `build/xcode/Build/Products/Debug/ASCforMac.app/Contents/Info.plist`. The menu itself is
+  built in `app/ASCforMac/MainMenu.swift` with the title `AppInfo.name` ("ASC for Mac"), which
+  macOS does not use for the menu bar.
+- **Possible solutions (unverified):** set `CFBundleName` without renaming the bundle, e.g. with
+  a partial `Info.plist` (`INFOPLIST_FILE`, merged with the generated keys) or a localized
+  `InfoPlist.strings`; or change `PRODUCT_NAME`, which renames the bundle and the executable
+  (see below). Prefer a solution that keeps the names `ASCforMac.app` and `ASCforMac`.
 - Check which other places depend on the product name or bundle name before changing it, e.g.
   the name of the `.app` bundle and the executable (`ASCforMac.app`), the scripts in `scripts/`
   (`run.sh`, `create-dmg.sh`, the test scripts), the CI workflow, the UI test and
@@ -35,13 +41,15 @@ Replace the title in the app menu: it shows "ASC for Mac" instead of "ASCforMac"
 
 ## Acceptance criteria
 
-- [ ] The title of the app menu in the Mac menu bar is "ASC for Mac", in the Debug and in the
+- [x] The title of the app menu in the Mac menu bar is "ASC for Mac", in the Debug and in the
       Release build (checked with the running app, e.g. in the UI test or by inspection).
-- [ ] `CFBundleName` in `Contents/Info.plist` of the built app is "ASC for Mac", or the
+- [x] `CFBundleName` in `Contents/Info.plist` of the built app is "ASC for Mac", or the
       documentation explains how the title is set otherwise.
-- [ ] The UI test checks the title of the app menu.
+- [x] The UI test (`app/ASCforMacUITests/MenuBarUITests.swift`) checks that the title of the app
+      menu is "ASC for Mac".
 - [ ] All scripts, tests and the CI still work with the change (`scripts/test-app.sh`,
-      `scripts/test-ui.sh`, `scripts/test.sh`, `scripts/check.sh` pass).
+      `scripts/test-ui.sh`, `scripts/test.sh`, `scripts/check.sh` pass, and the CI run for the
+      pushed commit succeeds).
 
 ## History
 
@@ -55,3 +63,4 @@ Replace the title in the app menu: it shows "ASC for Mac" instead of "ASCforMac"
 | Timestamp                | Status | Comment       |
 |--------------------------|--------|---------------|
 | 2026-12-11T16:21+0100 | open   | Task created  |
+| 2026-12-14T10:50+0100 | in-work | Implementation started |
