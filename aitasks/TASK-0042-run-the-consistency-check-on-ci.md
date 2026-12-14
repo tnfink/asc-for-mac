@@ -4,7 +4,7 @@
 |-------------------|---------------------------------------------------------------|
 | **ID**            | TASK-0042 |
 | **Short description** | Run the consistency check on CI |
-| **Status**        | in-work <!-- One of: open, in-work, waiting, done, aborted -->   |
+| **Status**        | done <!-- One of: open, in-work, waiting, done, aborted -->   |
 | **External link** | none |
 | **Dependencies**  | TASK-0040 |
 
@@ -34,9 +34,9 @@ Out of scope: changes to `scripts/check-consistency.sh` itself and other changes
 
 ## Acceptance criteria
 
-- [ ] `.github/workflows/ci.yml` has a step that runs `scripts/check-consistency.sh` with `if: ${{ !cancelled() }}`.
-- [ ] The CI run for the pushed commit succeeds, and its log shows the output of `scripts/check-consistency.sh` with five lines starting with `OK` (`gh run view <id> --log`).
-- [ ] `doc/buildAndTest.md`, section *Continuous integration*, names `scripts/check-consistency.sh` among the scripts the CI calls.
+- [x] `.github/workflows/ci.yml` has a step that runs `scripts/check-consistency.sh` with `if: ${{ !cancelled() }}`.
+- [x] The CI run for the pushed commit succeeds, and its log shows the output of `scripts/check-consistency.sh` with five lines starting with `OK` (`gh run view <id> --log`). Run 49252083346 for `75f717fbc`: success, five `OK` lines.
+- [x] `doc/buildAndTest.md`, section *Continuous integration*, names `scripts/check-consistency.sh` among the scripts the CI calls.
 
 ## History
 
@@ -46,3 +46,4 @@ Out of scope: changes to `scripts/check-consistency.sh` itself and other changes
 |--------------------------|--------|---------------|
 | 2026-12-14T10:07+0100 | open   | Task created  |
 | 2026-12-14T10:13+0100 | in-work | Implementation started |
+| 2026-12-14T10:39+0100 | done | All acceptance criteria and the Definition of Done are fulfilled |
