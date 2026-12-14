@@ -17,7 +17,7 @@ without a reason of their own.
 | Structure | Swift app → C++ facade → unchanged ASC core; game data in the app bundle |
 | Language and runtime | Swift 6.4 (Swift 6 language mode); C++11 for the ASC core, C++20 for the facade; macOS 27, Apple Silicon only |
 | Server-side framework | Not applicable |
-| UI technology | In-game UI (ParaGUI on SDL2) unchanged except the menu bar, which the Mac menu bar (AppKit) replaces; SwiftUI for separate windows |
+| UI technology | In-game UI (ParaGUI on SDL2) unchanged except the menu bar, which the Mac menu bar (AppKit) replaces; SwiftUI for separate windows; planned: native file panels, settings window and start screen instead of ParaGUI dialogs (TASK-0041) |
 | Data storage | ASC file formats unchanged; user data in `~/Library/Application Support/asc-for-mac/`; Swift settings in `UserDefaults` |
 | 3rd party integration | Libraries via vcpkg at build time, linked statically; SDL2 |
 | Location of 3rd party artifacts | `thirdparty/asc/` via `git subtree` |
@@ -150,7 +150,8 @@ player's computer. Whether network games need a server is decided in TASK-0009 (
 
 - The **in-game UI** (map, dialogs, buttons) stays unchanged: ParaGUI draws it on SDL2, which
   renders with Metal on macOS. Exception: ASC's menu bar is replaced by the Mac menu bar
-  (TASK-0036, see below).
+  (TASK-0036, see below); the planned changes of the look and native dialogs are in the
+  "Decision from TASK-0041" below.
 - **AppKit** for the app delegate and the menu bar, attached to the window and event loop that
   SDL creates.
 - **SwiftUI** for separate windows (e.g. About, Settings), hosted in AppKit windows.
@@ -228,6 +229,24 @@ decision that the in-game UI stays unchanged. Details are in `doc/buildAndTest.m
   create its menu bar and moves the map up; it reports idle calls of its event loops
   (`ASC_MainScreenWidget::sigIdle`) and whether its menu is locked; `ActionContainer` tells
   whether undo and redo are possible.
+
+**Decision from TASK-0041 (user decision, 2026-12-14):** the look and feel is modernized while
+the game stays compatible with the Linux releases on the network level. Only the presentation
+changes: rendering, fonts, the dialog theme (`asc2_dlg.zip`), images loaded as an overlay, and
+native windows; IDs, stats, rules, the data packages `main.ascdat`/`pbp.ascdat` and their
+versions, the save game format and `asc_release` stay unchanged (see TASK-0041, *Result*, for
+what is exchanged with other systems).
+
+- **Native instead of ParaGUI dialogs:** besides the menu bar, these ParaGUI dialogs are
+  replaced on macOS by native ones, called from ASC through the facade and minimal, marked hooks
+  in `thirdparty/asc/`: the file selector for loading and saving games by `NSOpenPanel` and
+  `NSSavePanel` (TASK-0052), the game options and sound settings by a SwiftUI settings window
+  (TASK-0053), and ASC's main menu by a SwiftUI start screen (TASK-0054). The other in-game
+  dialogs and the map stay ParaGUI on SDL.
+- **In-game look:** sharp rendering on Retina displays (TASK-0048), a modern font (TASK-0049), a
+  refreshed dialog theme (TASK-0050) and high-resolution graphics as an overlay (TASK-0051,
+  analysis first).
+- **Not chosen:** a Dark Mode for the in-game UI (low benefit, the theme is dark already).
 
 ## Data storage
 
