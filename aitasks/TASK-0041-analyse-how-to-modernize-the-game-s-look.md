@@ -29,23 +29,29 @@ Analyse how the look and feel of the game could be improved, and create tasks to
    window, including the main screen, the panels, typical dialogs, the startup screen and the
    fonts, and note what looks old (e.g. low resolution, blurry scaling on Retina displays,
    fonts, colours, dialog style, icons, cursor, animations). Keep screenshots in the session
-   scratchpad only.
+   scratchpad only. Operate the game with real mouse events and pauses, and end it by its
+   process ID, not with keystrokes sent by `System Events` (they can reach another app, see
+   TASK-0043).
 2. **Options:** collect ways to improve it, from small to large, for example:
    - rendering: sharper scaling on Retina displays, higher logical resolution, scaling
      filter, ASC's display scaling setting;
    - theme: ParaGUI's theme (colours, fonts, widget images in ASC's data);
    - graphics: new or upscaled images for the UI (and possibly units and terrain);
    - native UI: more parts in AppKit/SwiftUI (e.g. Settings, the startup screen, file
-     dialogs, information windows) instead of ParaGUI dialogs, in line with the direction
-     "a pure SwiftUI GUI layer" in `doc/architecture.md`, *UI technology*;
+     dialogs, information windows) instead of ParaGUI dialogs, in line with the rationale
+     "prepares the future design with a pure SwiftUI GUI layer" in `doc/architecture.md`,
+     *UI technology*;
    - Mac conventions: e.g. sound, pointer, window behaviour, Dark Mode.
 3. **Compatibility on the network level:** for each option, check whether it can affect the
    compatibility with the Linux releases: what ASC exchanges with other systems in network
    games, PBEM files and save games (game data, unit and terrain definitions, checksums or
-   versions of the data that ASC compares between players, see `source/strtmesg.cpp` and the
-   loading of the data in `thirdparty/asc/`), and which changes only affect the presentation.
-   Options that would break this compatibility are not proposed, or only with an explanation
-   of what would break. Take into account the open TASK-0009 (network games).
+   versions of the data that ASC compares between players), and which changes only affect the
+   presentation. Starting points in `thirdparty/asc/source/`: the version in `strtmesg.cpp`,
+   reading and writing a game in `gamemap.cpp`, the network code in `networksupervisor.cpp` and
+   `legacynetworkloaders.cpp`, and the loading of the game data (`main.ascdat`). Options that
+   would break this compatibility are not proposed, or only with an explanation of what would
+   break. Take into account the open TASK-0009 (network games) and TASK-0015 (compatibility test
+   with real maps and save games), which can check the compatibility of the created tasks.
 4. **Evaluation:** for each option, estimate the effort and the visible benefit, the licence
    of any new graphics or fonts (they must be distributable with the app, see
    `doc/thirdparty.md`, *Licence analysis*), the changes needed in `thirdparty/asc/` (minimal
